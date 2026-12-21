@@ -25,10 +25,10 @@ Un agente que arma publicaciones de LinkedIn a partir del trabajo real de Abel (
 | 1 | [Definición del problema](01-definicion-del-problema.md) + [Guía de voz](guia-de-voz.md) | ✅ Aprobada |
 | 2 | [Visión y requisitos](02-vision-y-requisitos.md) | ✅ Aprobada |
 | 3 | [Diseño del agente](03-diseno-del-agente.md) | ✅ Aprobada |
-| 4 | Plan de tareas por hitos | ⏳ |
+| 4 | [Plan de tareas por hitos](04-plan-de-tareas.md) | 📝 En revisión |
 | 5 | Implementación y validación | ⏳ |
 
-**Próximo paso:** redactar la Fase 4 (hitos con un walking skeleton primero, como en el agente de ofertas), con el OK de Abel para arrancar.
+**Próximo paso:** Abel revisa la [Fase 4](04-plan-de-tareas.md) (6 hitos, walking skeleton en el H1 con el primer post real como cierre). Con su OK se arranca la Fase 5 por el H0.
 
 ## Decisiones clave
 
