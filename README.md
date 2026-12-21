@@ -10,8 +10,8 @@ Este repositorio documenta el diseño y la construcción del agente con **Spec D
 |---|------|--------|
 | 1 | [Definición del problema](docs/01-definicion-del-problema.md) · [Guía de voz](docs/guia-de-voz.md) | ✅ Aprobada |
 | 2 | [Visión y requisitos](docs/02-vision-y-requisitos.md) (historias, criterios de aceptación, reglas de contenido, RNF, métricas) | ✅ Aprobada |
-| 3 | [Diseño del agente](docs/03-diseno-del-agente.md) (validación de la API de LinkedIn, arquitectura, protocolo de email, modelo, seguridad, evals, trazabilidad) | 📝 En revisión |
-| 4 | Plan de tareas por hitos | ⏳ |
+| 3 | [Diseño del agente](docs/03-diseno-del-agente.md) (validación de la API de LinkedIn, arquitectura, protocolo de email, modelo, seguridad, evals, trazabilidad) | ✅ Aprobada |
+| 4 | Plan de tareas por hitos | ⏳ Próxima |
 | 5 | Implementación y validación | ⏳ |
 
 ## Premisas fijas
@@ -50,10 +50,12 @@ Este repositorio documenta el diseño y la construcción del agente con **Spec D
 | 2026-12-21 | 3 | **Modelo pendiente.** Abel tiene USD 5 de crédito prepago en la API de Claude, compartido con el agente de ofertas, y va a revisar el saldo en la consola. Propuesta: una clave aparte para este agente, para ver el gasto por agente, y decidir entre Opus 5.5 y Haiku 5.5 con el set de evaluación. |
 | 2026-12-21 | 3 | Abel aprueba una **clave de API aparte** ("Agente LinkedIn") para ver el gasto por agente. Propuesta de modelo, pendiente de su OK: **Haiku 5.5 como principal** (~USD 0,10–0,15 por mes; los USD 5 duran 4 meses o más entre los dos agentes) y **Gemini gratis de respaldo**, con la cadena del agente de ofertas. El set de evaluación compara Haiku con Opus antes del uso real. |
 | 2026-12-21 | — | Se agrega el [resumen del proyecto](docs/resumen-del-proyecto.md) para continuar el trabajo en un Proyecto de Claude. |
+| 2026-12-21 | 3 | **Abel confirma el modelo: Haiku 5.5 como principal y la capa gratuita de Gemini como respaldo.** Estimación revisada con los supuestos del diseño (~26 pedidos por mes, ~650K tokens de entrada y ~104K de salida): Haiku 5.5 cuesta **~USD 0,12 por mes** (hasta ~0,17 con razonamiento) y cumple el RNF-01. Se corrige la cifra de Opus 5.5: **~USD 4,7 por mes**, no USD 2–3. El set de evaluación compara Haiku con Opus antes del uso real. Se suma el Secret `GEMINI_API_KEY`. |
+| 2026-12-21 | 3 | **Abel aprueba la Fase 3.** |
 
 ### Próximo paso
 
-Abel confirma el modelo propuesto (Haiku 5.5 como principal y Gemini gratis de respaldo). Con eso se aprueba la [Fase 3](docs/03-diseno-del-agente.md) y se arranca la Fase 4 (plan de tareas por hitos).
+Redactar la Fase 4 (plan de tareas por hitos, con un walking skeleton primero, como en el agente de ofertas) y presentarla a Abel. No se arranca sin su OK.
 
 ### Cómo retomar en otro chat
 

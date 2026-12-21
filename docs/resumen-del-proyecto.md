@@ -24,14 +24,11 @@ Un agente que arma publicaciones de LinkedIn a partir del trabajo real de Abel (
 |---|---|---|
 | 1 | [Definición del problema](01-definicion-del-problema.md) + [Guía de voz](guia-de-voz.md) | ✅ Aprobada |
 | 2 | [Visión y requisitos](02-vision-y-requisitos.md) | ✅ Aprobada |
-| 3 | [Diseño del agente](03-diseno-del-agente.md) | 📝 Falta decidir el modelo |
+| 3 | [Diseño del agente](03-diseno-del-agente.md) | ✅ Aprobada |
 | 4 | Plan de tareas por hitos | ⏳ |
 | 5 | Implementación y validación | ⏳ |
 
-**Próximo paso:**
-1. Abel confirma el modelo propuesto: Haiku 5.5 como principal y Gemini gratis de respaldo (ver Pendiente de decisión).
-2. Con eso se aprueba la Fase 3.
-3. Se redacta la Fase 4 (hitos con un walking skeleton primero, como en el agente de ofertas).
+**Próximo paso:** redactar la Fase 4 (hitos con un walking skeleton primero, como en el agente de ofertas), con el OK de Abel para arrancar.
 
 ## Decisiones clave
 
@@ -80,28 +77,14 @@ Un agente que arma publicaciones de LinkedIn a partir del trabajo real de Abel (
   - límite de 3.000 caracteres.
 - Tres corridas en **GitHub Actions**: `generar` (lunes), `leer-respuestas` (diaria) y `publicar` (martes y miércoles).
 - **Disparo solo con GitHub:** cron cada 30 min entre las 6:00 y las 9:00 AR. La primera corrida que arranca en la hora previa espera hasta las 9:00 y publica.
+- **Modelo:** Haiku 5.5 como principal (~USD 0,12 por mes) y la capa gratuita de Gemini como respaldo, con la cadena de respaldo y los reintentos del agente de ofertas. Antes del uso real, el set de evaluación compara Haiku con Opus 5.5 (~USD 4,7 por mes); si Haiku no da la voz, se vuelve a decidir.
 - Stack: TypeScript con Node 24 (sin build), `@anthropic-ai/sdk`, Vitest, CI en cada push y estado en la rama `estado`. Reutiliza los módulos de Gmail del agente de ofertas (IMAP en solo lectura, SMTP con destinatario fijo).
-- **Secrets:** `LINKEDIN_ACCESS_TOKEN`, `GMAIL_USER`, `GMAIL_APP_PASSWORD` (una contraseña de aplicación nueva), `GH_REPOS_TOKEN` (solo lectura de los repos de agentes), `ANTHROPIC_API_KEY` y `TERMINOS_PROHIBIDOS`.
-
-## Pendiente de decisión
-
-- **Modelo.** Abel tiene **USD 5 de crédito prepago** en la API de Claude, compartido con el agente de ofertas, que gasta menos de USD 1 por mes. Las opciones:
-
-  | Modelo | Costo de este agente | Cuánto duran los USD 5 (los dos agentes) |
-  |---|---|---|
-  | Haiku 5.5 | ~USD 0,10–0,15 por mes | 4 meses o más |
-  | Opus 5.5 | ~USD 2–3 por mes | ~1,5 meses |
-
-  **Propuesta:**
-  - **Haiku 5.5 como principal** y la **capa gratuita de Gemini como respaldo**, reutilizando la cadena de respaldo y los reintentos ante errores 503 y 429 del agente de ofertas.
-  - Una clave de Gemini en un proyecto de Google Cloud propio, para no compartir los 20 pedidos por día.
-  - Antes del uso real, el set de evaluación (HU-16) compara Haiku con Opus: si Haiku no da la voz, se pasa a Opus.
-
-  **Falta el OK de Abel.** Con eso se aprueba la Fase 3.
+- **Secrets:** `LINKEDIN_ACCESS_TOKEN`, `GMAIL_USER`, `GMAIL_APP_PASSWORD` (una contraseña de aplicación nueva), `GH_REPOS_TOKEN` (solo lectura de los repos de agentes), `ANTHROPIC_API_KEY` (clave aparte, "Agente LinkedIn"), `GEMINI_API_KEY` (respaldo) y `TERMINOS_PROHIBIDOS`.
 
 ## Decidido el 2026-12-21
 
 - **Clave de API aparte** ("Agente LinkedIn") en la misma organización de Claude, para ver en Usage el gasto de cada agente por separado.
+- **Modelo:** Haiku 5.5 como principal y Gemini gratis de respaldo (clave en un proyecto de Google Cloud propio, para no compartir los 20 pedidos por día). Con eso se aprobó la Fase 3.
 
 ## Datos que no van al repo
 
