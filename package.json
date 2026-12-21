@@ -1,0 +1,25 @@
+{
+  "name": "agente-publicaciones-linkedin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agente que arma un borrador semanal de post de LinkedIn a partir del trabajo real de Abel y lo deja en Notion.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "notion:crear-bases": "node --env-file-if-exists=.env scripts/crear-bases-notion.ts",
+    "notion:probar": "node --env-file-if-exists=.env scripts/probar-notion.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abellatuf/Agente-Publicaciones-LinkedIn.git"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

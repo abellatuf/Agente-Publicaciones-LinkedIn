@@ -1,0 +1,24 @@
+name: Probar Notion
+
+# T0.6 · Spike, a mano: Actions → "Probar Notion" → Run workflow.
+# Crea una página de prueba en Posts que menciona a Abel, para ver si le llega la notificación.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node scripts/probar-notion.ts
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_POSTS_DS: ${{ vars.NOTION_POSTS_DS }}
+          NOTION_IDEAS_DS: ${{ vars.NOTION_IDEAS_DS }}
+          NOTION_USUARIO_ID: ${{ vars.NOTION_USUARIO_ID }}
