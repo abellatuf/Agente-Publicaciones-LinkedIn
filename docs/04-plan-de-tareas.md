@@ -36,7 +36,7 @@ Después del H4 arranca la medición de 8 semanas de la [Fase 2](02-vision-y-req
 | T0.5 | `src/notion/` mínimo: crear una página con propiedades, cuerpo y mención, y leer filas | HU-09 CA1, CA3 | M | Tests con la API simulada |
 | T0.6 | Spike (workflow manual **Probar Notion**): crea una página de prueba que menciona a Abel | Riesgo 1 de la Fase 3 | S | Abel confirma si le llegó la notificación y queda en la bitácora. Si no llegó, el email de una línea entra en el H1 |
 
-**Lo que hace Abel en el H0** (con la guía de T0.3): crear la integración y la página de Notion, crear la clave de Claude "Agente LinkedIn" y el token de GitHub, correr `crear-bases-notion` en su compu, cargar los Secrets y las Variables y confirmar si le llegó la notificación. La clave de Gemini se pide recién en el H4.
+**Lo que hace Abel en el H0** (con la guía de T0.3): crear la integración y la página de Notion, crear la clave de Claude "Agente LinkedIn" y el token de GitHub, cargar los Secrets y las Variables, correr los workflows **Crear bases de Notion** y **Probar Notion** desde Actions y confirmar si le llegó la notificación. La clave de Gemini se pide recién en el H4.
 
 ## H1 · Walking skeleton: un post de punta a punta
 

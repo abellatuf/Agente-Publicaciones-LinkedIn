@@ -72,10 +72,11 @@ Corre los lunes en GitHub Actions. Modelo: Claude Haiku 5.5, con la capa gratuit
 | 2026-12-21 | 2–3 | **Sin lista de términos prohibidos** (decisión de Abel): se descartan el Secret `TERMINOS_PROHIBIDOS` y su chequeo en CI. El código sigue frenando emails y teléfonos por patrón. La confidencialidad del cliente la cubren la revisión del modelo, el set de evaluación y la revisión de Abel antes de publicar. Lo que Abel edita en Notion no se vuelve a verificar. |
 | 2026-12-21 | 4 | Plan replanificado en **5 hitos**: H0 cimientos y Notion; H1 walking skeleton (cierra con el primer post publicado por Abel desde un borrador del agente); H2 verificación y evaluación; H3 fuentes, tema, ideas, inglés y visual; H4 robustez y métricas. |
 | 2026-12-21 | 2–4 | **Abel aprueba el cambio de alcance** y la replanificación en 5 hitos. Arranca la Fase 5 por el H0 nuevo (cimientos y Notion). |
+| 2026-12-21 | 5 | **H0 en curso.** Estructura igual a la del agente de ofertas (Node 24 sin build, Vitest, CI), cliente de Notion sin dependencias con la versión `2025-09-03` de la API (la misma que usa AgenteKPIs; la `2026-12-01` lee solo el título de cada fila si no se piden las propiedades), workflows manuales **Crear bases de Notion** y **Probar Notion**, y [guía de setup](docs/guia-setup.md) que se hace entera desde el navegador. Las bases se identifican por su fuente de datos: Variables `NOTION_POSTS_DS` e `NOTION_IDEAS_DS`. Según la documentación, una mención en una página creada por API notifica por defecto; se confirma con la prueba. |
 
 ### Próximo paso
 
-Fase 5, **H0** del [plan de la Fase 4](docs/04-plan-de-tareas.md) (cimientos y Notion). El asistente presenta la propuesta del H0 y Abel la aprueba antes de escribir código.
+Abel sigue la Parte 1 de la [guía de setup](docs/guia-setup.md) (integración y página de Notion, bases y prueba de la mención) y cuenta si le llegó la notificación. Con eso cierra el H0.
 
 ### Cómo retomar en otro chat
 

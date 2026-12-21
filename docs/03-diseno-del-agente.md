@@ -116,7 +116,7 @@ El perfil se envía **sin datos de contacto**, como en el agente de ofertas. Rig
 
 | Recurso | Permiso | Dónde vive |
 |---|---|---|
-| Notion | Integración interna "Agente LinkedIn", con acceso **solo a la página del agente**: leer, crear y actualizar contenido. Información de usuarios **sin emails** (solo para obtener el id de Abel). | `NOTION_TOKEN` (Secret) · `NOTION_POSTS_DB`, `NOTION_IDEAS_DB`, `NOTION_USUARIO_ID` (Variables) |
+| Notion | Integración interna "Agente LinkedIn", con acceso **solo a la página del agente**: leer, crear y actualizar contenido. Información de usuarios **sin emails** (solo para obtener el id de Abel). | `NOTION_TOKEN` (Secret) · `NOTION_PAGINA`, `NOTION_POSTS_DS`, `NOTION_IDEAS_DS`, `NOTION_USUARIO_ID` (Variables) |
 | Repos de Abel | Token *fine-grained* de solo lectura (`contents: read`) sobre los 4 repos de agentes. | `GH_REPOS_TOKEN` |
 | Claude | Clave de API **aparte** ("Agente LinkedIn"), para ver el gasto de este agente en Usage. | `ANTHROPIC_API_KEY` |
 | Gemini (respaldo) | Clave de la capa gratuita, en un proyecto de Google Cloud propio. | `GEMINI_API_KEY` |

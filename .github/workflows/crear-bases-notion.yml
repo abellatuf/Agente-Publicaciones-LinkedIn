@@ -1,0 +1,22 @@
+name: Crear bases de Notion
+
+# T0.4 · Se corre una sola vez, a mano: Actions → "Crear bases de Notion" → Run workflow.
+# Crea Posts e Ideas en la página del agente y muestra en el log los ids para cargar como Variables.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node scripts/crear-bases-notion.ts
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PAGINA: ${{ vars.NOTION_PAGINA }}
