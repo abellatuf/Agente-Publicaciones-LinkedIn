@@ -48,11 +48,12 @@ Este repositorio documenta el diseño y la construcción del agente con **Spec D
 | 2026-12-21 | 3 | **Disparo solo con GitHub** (decisión de Abel): se descarta cron-job.org. El workflow `publicar` tiene cron cada 30 min entre las 6:00 y las 9:00 AR (martes y miércoles). La primera corrida que arranca en la hora previa espera hasta las 9:00 y publica. Si todas llegan tarde, publica la primera que arranca después de las 9:00. Si eso pasa después de las 11:00, avisa del atraso. `concurrency` y el estado evitan publicar dos veces. |
 | 2026-12-21 | 3 | **Sin post de prueba** (decisión de Abel): el primer post real valida la publicación por API. Si LinkedIn lo rechaza, el agente avisa y Abel lo publica a mano. El GIF se valida con el primer post que lleve visual. |
 | 2026-12-21 | 3 | **Modelo pendiente.** Abel tiene USD 5 de crédito prepago en la API de Claude, compartido con el agente de ofertas, y va a revisar el saldo en la consola. Propuesta: una clave aparte para este agente, para ver el gasto por agente, y decidir entre Opus 5.5 y Haiku 5.5 con el set de evaluación. |
+| 2026-12-21 | 3 | Abel aprueba una **clave de API aparte** ("Agente LinkedIn") para ver el gasto por agente. Propuesta de modelo, pendiente de su OK: **Haiku 5.5 como principal** (~USD 0,10–0,15 por mes; los USD 5 duran 4 meses o más entre los dos agentes) y **Gemini gratis de respaldo**, con la cadena del agente de ofertas. El set de evaluación compara Haiku con Opus antes del uso real. |
 | 2026-12-21 | — | Se agrega el [resumen del proyecto](docs/resumen-del-proyecto.md) para continuar el trabajo en un Proyecto de Claude. |
 
 ### Próximo paso
 
-Abel revisa el saldo de su crédito de la API de Claude y decide el modelo. Con eso se aprueba la [Fase 3](docs/03-diseno-del-agente.md) y se arranca la Fase 4 (plan de tareas por hitos).
+Abel confirma el modelo propuesto (Haiku 5.5 como principal y Gemini gratis de respaldo). Con eso se aprueba la [Fase 3](docs/03-diseno-del-agente.md) y se arranca la Fase 4 (plan de tareas por hitos).
 
 ### Cómo retomar en otro chat
 

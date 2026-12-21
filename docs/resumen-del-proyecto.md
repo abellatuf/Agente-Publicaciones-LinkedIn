@@ -29,7 +29,7 @@ Un agente que arma publicaciones de LinkedIn a partir del trabajo real de Abel (
 | 5 | Implementación y validación | ⏳ |
 
 **Próximo paso:**
-1. Abel revisa el saldo de su crédito de la API de Claude y decide el modelo.
+1. Abel confirma el modelo propuesto: Haiku 5.5 como principal y Gemini gratis de respaldo (ver Pendiente de decisión).
 2. Con eso se aprueba la Fase 3.
 3. Se redacta la Fase 4 (hitos con un walking skeleton primero, como en el agente de ofertas).
 
@@ -85,9 +85,23 @@ Un agente que arma publicaciones de LinkedIn a partir del trabajo real de Abel (
 
 ## Pendiente de decisión
 
-- **Modelo:** Opus 5.5 (~USD 2–3 por mes; mejor redacción) o Haiku 5.5 (menos de USD 0,10 por mes). Abel tiene **USD 5 de crédito prepago** en la API de Claude, compartido con el agente de ofertas. Propuesta:
-  - una clave de API aparte para este agente;
-  - decidir con el set de evaluación (HU-16), que compara los dos modelos.
+- **Modelo.** Abel tiene **USD 5 de crédito prepago** en la API de Claude, compartido con el agente de ofertas, que gasta menos de USD 1 por mes. Las opciones:
+
+  | Modelo | Costo de este agente | Cuánto duran los USD 5 (los dos agentes) |
+  |---|---|---|
+  | Haiku 5.5 | ~USD 0,10–0,15 por mes | 4 meses o más |
+  | Opus 5.5 | ~USD 2–3 por mes | ~1,5 meses |
+
+  **Propuesta:**
+  - **Haiku 5.5 como principal** y la **capa gratuita de Gemini como respaldo**, reutilizando la cadena de respaldo y los reintentos ante errores 503 y 429 del agente de ofertas.
+  - Una clave de Gemini en un proyecto de Google Cloud propio, para no compartir los 20 pedidos por día.
+  - Antes del uso real, el set de evaluación (HU-16) compara Haiku con Opus: si Haiku no da la voz, se pasa a Opus.
+
+  **Falta el OK de Abel.** Con eso se aprueba la Fase 3.
+
+## Decidido el 2026-12-21
+
+- **Clave de API aparte** ("Agente LinkedIn") en la misma organización de Claude, para ver en Usage el gasto de cada agente por separado.
 
 ## Datos que no van al repo
 
