@@ -1,6 +1,6 @@
 # Fase 4 · Plan de tareas por hitos
 
-_Estado: ✅ Aprobada (2026-12-21) · 🔄 Replanificación por el cambio de alcance del 2026-12-21, en revisión_
+_Estado: ✅ Aprobada (2026-12-21) · ✅ Replanificación por el cambio de alcance aprobada el 2026-12-21_
 
 ## Cómo está armado el plan
 
@@ -143,4 +143,4 @@ Después del H4 arranca la medición de 8 semanas de la [Fase 2](02-vision-y-req
 ## Preguntas
 
 - [x] **Aprobación de la Fase 4** (Abel, 2026-12-21): plan original de 6 hitos.
-- [ ] **Aprobación de la replanificación** (Abel): 5 hitos por el cambio de alcance (borrador en Notion y publicación manual).
+- [x] **Aprobación de la replanificación** (Abel, 2026-12-21): 5 hitos por el cambio de alcance (borrador en Notion y publicación manual).

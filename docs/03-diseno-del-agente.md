@@ -1,6 +1,6 @@
 # Fase 3 · Diseño del agente
 
-_Estado: ✅ Aprobada (2026-12-21) · 🔄 Rediseño por el cambio de alcance del 2026-12-21 (borrador en Notion y publicación manual), en revisión_
+_Estado: ✅ Aprobada (2026-12-21) · ✅ Rediseño por el cambio de alcance aprobado el 2026-12-21_
 
 ## Rol del agente
 
@@ -177,4 +177,4 @@ TypeScript ejecutado directo por Node 24 (sin build), SDK oficial de Anthropic (
 - [x] **Cambio de alcance** (decisión de Abel, 2026-12-21): el agente solo genera el borrador original y lo deja en Notion; Abel lo edita y lo publica. Reemplaza la publicación por API, el disparo con cron escalonados, el post de prueba y el protocolo de email.
 - [x] **Aviso del borrador** (decisión de Abel, 2026-12-21): mención en Notion; email de una línea si no notifica.
 - [x] **Términos prohibidos** (decisión de Abel, 2026-12-21): sin lista en un Secret.
-- [ ] **Aprobación del rediseño** (Abel).
+- [x] **Aprobación del rediseño** (Abel, 2026-12-21).

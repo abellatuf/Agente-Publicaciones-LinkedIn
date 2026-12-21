@@ -23,12 +23,12 @@ Un agente que, una vez por semana, arma un **borrador de post de LinkedIn** a pa
 | # | Fase | Estado |
 |---|---|---|
 | 1 | [Definición del problema](01-definicion-del-problema.md) + [Guía de voz](guia-de-voz.md) | ✅ Aprobada |
-| 2 | [Visión y requisitos](02-vision-y-requisitos.md) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
-| 3 | [Diseño del agente](03-diseno-del-agente.md) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
-| 4 | [Plan de tareas por hitos](04-plan-de-tareas.md) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
-| 5 | Implementación y validación | ⏸️ En pausa hasta aprobar el cambio de alcance |
+| 2 | [Visión y requisitos](02-vision-y-requisitos.md) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
+| 3 | [Diseño del agente](03-diseno-del-agente.md) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
+| 4 | [Plan de tareas por hitos](04-plan-de-tareas.md) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
+| 5 | Implementación y validación | 🚧 En curso (H0) |
 
-**Próximo paso:** Abel revisa el cambio de alcance (borrador en Notion y publicación manual) en las Fases 2, 3 y 4. Con su OK se arranca el **H0** nuevo (cimientos y Notion).
+**Próximo paso:** Fase 5, **H0** del [plan](04-plan-de-tareas.md) (cimientos y Notion). El asistente presenta la propuesta del H0 y Abel la aprueba antes de escribir código.
 
 ## Decisiones clave
 
@@ -85,7 +85,7 @@ Un agente que, una vez por semana, arma un **borrador de post de LinkedIn** a pa
 - **Clave de API aparte** ("Agente LinkedIn") en la misma organización de Claude, para ver en Usage el gasto de cada agente por separado.
 - **Modelo:** Haiku 5.5 como principal y Gemini gratis de respaldo (clave en un proyecto de Google Cloud propio, para no compartir los 20 pedidos por día). Con eso se aprobó la Fase 3.
 - **Fase 4 aprobada:** 6 hitos (H0 a H5), walking skeleton en el H1 con la prueba de voz como compuerta y el primer post real como cierre.
-- **Cambio de alcance:** borrador en Notion, Abel edita y publica a mano, sin ciclo de cambios, sin API de LinkedIn ni email, y sin lista de términos prohibidos. Plan replanificado en 5 hitos. _En revisión._
+- **Cambio de alcance:** borrador en Notion, Abel edita y publica a mano, sin ciclo de cambios, sin API de LinkedIn ni email, y sin lista de términos prohibidos. Plan replanificado en 5 hitos. **Aprobado.**
 
 ## Datos que no van al repo
 

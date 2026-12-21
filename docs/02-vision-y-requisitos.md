@@ -1,6 +1,6 @@
 # Fase 2 · Visión y requisitos
 
-_Estado: ✅ Aprobada (2026-12-21) · 🔄 Cambio de alcance del 2026-12-21 (borrador en Notion y publicación manual), en revisión_
+_Estado: ✅ Aprobada (2026-12-21) · ✅ Cambio de alcance aprobado el 2026-12-21 (borrador en Notion y publicación manual)_
 
 ## Visión
 
@@ -190,4 +190,4 @@ La fuera de la red es la métrica que más importa: son las personas que no te c
 - [x] **Objetivo a 8 semanas** (aprobado el 2026-12-21): mediana de **≥ 1.000 impresiones** y **≥ 50 % fuera de la red**.
 - [x] **Términos prohibidos (HU-08 CA4)** (aprobado el 2026-12-21): la lista incluye el nombre del cliente, sus clientes y los datos de contacto de Abel. La arma el asistente desde el perfil y Abel la revisa en la implementación. _Descartada el 2026-12-21 (decisión de Abel): ver HU-08 CA4._
 - [x] **Cambio de alcance** (decisión de Abel, 2026-12-21): el agente solo genera el borrador original y lo deja en Notion; Abel lo edita y lo publica él mismo. Sin ciclo de cambios (HU-10) ni publicación por API (HU-11 y HU-12).
-- [ ] **Aprobación del cambio de alcance en esta fase** (Abel).
+- [x] **Aprobación del cambio de alcance en esta fase** (Abel, 2026-12-21).

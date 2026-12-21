@@ -21,10 +21,10 @@ Corre los lunes en GitHub Actions. Modelo: Claude Haiku 5.5, con la capa gratuit
 | # | Fase | Estado |
 |---|------|--------|
 | 1 | [Definición del problema](docs/01-definicion-del-problema.md) · [Guía de voz](docs/guia-de-voz.md) | ✅ Aprobada |
-| 2 | [Visión y requisitos](docs/02-vision-y-requisitos.md) (historias, criterios de aceptación, reglas de contenido, RNF, métricas) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
-| 3 | [Diseño del agente](docs/03-diseno-del-agente.md) (arquitectura con Notion, modelo, seguridad, evals, trazabilidad) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
-| 4 | [Plan de tareas por hitos](docs/04-plan-de-tareas.md) (walking skeleton primero, 5 hitos, trazabilidad a HU y RNF) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
-| 5 | Implementación y validación | ⏸️ En pausa hasta aprobar el cambio de alcance |
+| 2 | [Visión y requisitos](docs/02-vision-y-requisitos.md) (historias, criterios de aceptación, reglas de contenido, RNF, métricas) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
+| 3 | [Diseño del agente](docs/03-diseno-del-agente.md) (arquitectura con Notion, modelo, seguridad, evals, trazabilidad) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
+| 4 | [Plan de tareas por hitos](docs/04-plan-de-tareas.md) (walking skeleton primero, 5 hitos, trazabilidad a HU y RNF) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
+| 5 | Implementación y validación | 🚧 En curso (H0) |
 
 ## Premisas fijas
 
@@ -71,10 +71,11 @@ Corre los lunes en GitHub Actions. Modelo: Claude Haiku 5.5, con la capa gratuit
 | 2026-12-21 | 2–3 | **Aviso del borrador:** una mención a Abel en la página de Notion (se valida en el H0). Si una integración no puede notificar así, un email de una línea con el link. |
 | 2026-12-21 | 2–3 | **Sin lista de términos prohibidos** (decisión de Abel): se descartan el Secret `TERMINOS_PROHIBIDOS` y su chequeo en CI. El código sigue frenando emails y teléfonos por patrón. La confidencialidad del cliente la cubren la revisión del modelo, el set de evaluación y la revisión de Abel antes de publicar. Lo que Abel edita en Notion no se vuelve a verificar. |
 | 2026-12-21 | 4 | Plan replanificado en **5 hitos**: H0 cimientos y Notion; H1 walking skeleton (cierra con el primer post publicado por Abel desde un borrador del agente); H2 verificación y evaluación; H3 fuentes, tema, ideas, inglés y visual; H4 robustez y métricas. |
+| 2026-12-21 | 2–4 | **Abel aprueba el cambio de alcance** y la replanificación en 5 hitos. Arranca la Fase 5 por el H0 nuevo (cimientos y Notion). |
 
 ### Próximo paso
 
-Abel revisa el cambio de alcance en las Fases [2](docs/02-vision-y-requisitos.md), [3](docs/03-diseno-del-agente.md) y [4](docs/04-plan-de-tareas.md). Con su OK se arranca el **H0** nuevo (cimientos y Notion).
+Fase 5, **H0** del [plan de la Fase 4](docs/04-plan-de-tareas.md) (cimientos y Notion). El asistente presenta la propuesta del H0 y Abel la aprueba antes de escribir código.
 
 ### Cómo retomar en otro chat
 
