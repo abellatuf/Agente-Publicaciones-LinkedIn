@@ -25,10 +25,10 @@ Un agente que arma publicaciones de LinkedIn a partir del trabajo real de Abel (
 | 1 | [Definición del problema](01-definicion-del-problema.md) + [Guía de voz](guia-de-voz.md) | ✅ Aprobada |
 | 2 | [Visión y requisitos](02-vision-y-requisitos.md) | ✅ Aprobada |
 | 3 | [Diseño del agente](03-diseno-del-agente.md) | ✅ Aprobada |
-| 4 | [Plan de tareas por hitos](04-plan-de-tareas.md) | 📝 En revisión |
-| 5 | Implementación y validación | ⏳ |
+| 4 | [Plan de tareas por hitos](04-plan-de-tareas.md) | ✅ Aprobada |
+| 5 | Implementación y validación | 🚧 En curso (H0) |
 
-**Próximo paso:** Abel revisa la [Fase 4](04-plan-de-tareas.md) (6 hitos, walking skeleton en el H1 con el primer post real como cierre). Con su OK se arranca la Fase 5 por el H0.
+**Próximo paso:** Fase 5, **H0** del [plan](04-plan-de-tareas.md) (cimientos y spike de LinkedIn sin publicar). El asistente presenta la propuesta del H0 y Abel la aprueba antes de escribir código.
 
 ## Decisiones clave
 
@@ -85,6 +85,7 @@ Un agente que arma publicaciones de LinkedIn a partir del trabajo real de Abel (
 
 - **Clave de API aparte** ("Agente LinkedIn") en la misma organización de Claude, para ver en Usage el gasto de cada agente por separado.
 - **Modelo:** Haiku 5.5 como principal y Gemini gratis de respaldo (clave en un proyecto de Google Cloud propio, para no compartir los 20 pedidos por día). Con eso se aprobó la Fase 3.
+- **Fase 4 aprobada:** 6 hitos (H0 a H5), walking skeleton en el H1 con la prueba de voz como compuerta y el primer post real como cierre.
 
 ## Datos que no van al repo
 

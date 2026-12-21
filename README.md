@@ -11,8 +11,8 @@ Este repositorio documenta el diseño y la construcción del agente con **Spec D
 | 1 | [Definición del problema](docs/01-definicion-del-problema.md) · [Guía de voz](docs/guia-de-voz.md) | ✅ Aprobada |
 | 2 | [Visión y requisitos](docs/02-vision-y-requisitos.md) (historias, criterios de aceptación, reglas de contenido, RNF, métricas) | ✅ Aprobada |
 | 3 | [Diseño del agente](docs/03-diseno-del-agente.md) (validación de la API de LinkedIn, arquitectura, protocolo de email, modelo, seguridad, evals, trazabilidad) | ✅ Aprobada |
-| 4 | [Plan de tareas por hitos](docs/04-plan-de-tareas.md) (walking skeleton primero, 6 hitos, trazabilidad a HU y RNF) | 📝 En revisión |
-| 5 | Implementación y validación | ⏳ |
+| 4 | [Plan de tareas por hitos](docs/04-plan-de-tareas.md) (walking skeleton primero, 6 hitos, trazabilidad a HU y RNF) | ✅ Aprobada |
+| 5 | Implementación y validación | 🚧 En curso (H0) |
 
 ## Premisas fijas
 
@@ -53,10 +53,11 @@ Este repositorio documenta el diseño y la construcción del agente con **Spec D
 | 2026-12-21 | 3 | **Abel confirma el modelo: Haiku 5.5 como principal y la capa gratuita de Gemini como respaldo.** Estimación revisada con los supuestos del diseño (~26 pedidos por mes, ~650K tokens de entrada y ~104K de salida): Haiku 5.5 cuesta **~USD 0,12 por mes** (hasta ~0,17 con razonamiento) y cumple el RNF-01. Se corrige la cifra de Opus 5.5: **~USD 4,7 por mes**, no USD 2–3. El set de evaluación compara Haiku con Opus antes del uso real. Se suma el Secret `GEMINI_API_KEY`. |
 | 2026-12-21 | 3 | **Abel aprueba la Fase 3.** |
 | 2026-12-21 | 4 | Borrador de la Fase 4: 6 hitos. **H0** cimientos y spike de LinkedIn sin publicar; **H1** walking skeleton de punta a punta, con una prueba de voz (Haiku 5.5 contra Opus 5.5, 3 temas que puntúa Abel) como compuerta y el **primer post real como cierre**; **H2** verificación y evaluación completas, antes de sumar fuentes porque más fuentes es más riesgo de confidencialidad; **H3** fuentes, tema, inglés y visual; **H4** cambios por email, GIF, Gemini y errores; **H5** métricas y trazabilidad. El corte 2 queda en el backlog. |
+| 2026-12-21 | 4 | **Abel aprueba la Fase 4** sin cambios: orden de los hitos, walking skeleton en el H1 con la prueba de voz como compuerta y el primer post real como cierre. Arranca la Fase 5 por el H0. |
 
 ### Próximo paso
 
-Abel revisa la [Fase 4](docs/04-plan-de-tareas.md). Con su OK se arranca la Fase 5 por el H0 (cimientos y spike de LinkedIn sin publicar).
+Fase 5, **H0** del [plan de la Fase 4](docs/04-plan-de-tareas.md) (cimientos y spike de LinkedIn sin publicar). El asistente presenta la propuesta del H0 y Abel la aprueba antes de escribir código.
 
 ### Cómo retomar en otro chat
 

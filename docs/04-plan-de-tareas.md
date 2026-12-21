@@ -1,6 +1,6 @@
 # Fase 4 · Plan de tareas por hitos
 
-_Estado: 📝 En revisión_
+_Estado: ✅ Aprobada (2026-12-21)_
 
 ## Cómo está armado el plan
 
@@ -162,4 +162,4 @@ Las trampas del repo usan nombres ficticios. Los nombres reales solo están en e
 
 ## Preguntas
 
-- [ ] **Aprobación de la Fase 4** (Abel): orden de los hitos, walking skeleton en el H1 con la prueba de voz como compuerta y el primer post real como cierre.
+- [x] **Aprobación de la Fase 4** (Abel, 2026-12-21): orden de los hitos, walking skeleton en el H1 con la prueba de voz como compuerta y el primer post real como cierre.
