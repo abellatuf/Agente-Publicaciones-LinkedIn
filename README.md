@@ -1,28 +1,40 @@
 # Agente de Publicaciones en LinkedIn
 
-Agente de IA que arma publicaciones de LinkedIn a partir del trabajo real de Abel (repos, charlas, aprendizajes) y las publica **solo con su aprobación**.
+Agente de IA que, una vez por semana, arma un **borrador de post de LinkedIn** a partir del trabajo real de Abel (repos, charlas, aprendizajes) y lo deja en **Notion**. Abel lo edita ahí y **lo publica él mismo**. El agente nunca publica ni tiene acceso a LinkedIn.
 
 Este repositorio documenta el diseño y la construcción del agente con **Spec Driven Development (SDD)**. Cada fase produce una especificación que funciona como contrato para la siguiente. No se pasa a una fase sin aprobar la anterior.
+
+## Qué hace (definición vigente desde el 2026-12-21)
+
+1. **Elige el tema** de la semana, por prioridad de fuentes: repos y agentes → charlas y grupo de SDD → opiniones de producto e IA → trabajo actual anonimizado (último recurso). No repite temas publicados y rota el tipo de post.
+2. **Redacta** el post en español con la voz de Abel ([guía de voz](docs/guia-de-voz.md)) y una versión en inglés aparte.
+3. **Verifica** antes de entregar. Por código: límite de caracteres, ningún dato de contacto y ningún número que no esté en las fuentes. Por el modelo: cada afirmación contra su fuente y las reglas de confidencialidad. Lo inferido se marca con ⚠️.
+4. **Entrega** el borrador como una página en la base **Posts** de Notion, con las fuentes, las advertencias, el visual sugerido y 2 temas alternativos, y menciona a Abel para que le llegue la notificación.
+5. **Abel edita y publica** (o programa) en LinkedIn, pega el link y cambia el estado a Publicado. A los 7 días carga las métricas en la misma fila; si faltan, el agente se lo recuerda.
+
+**Qué no hace:** publicar, tocar LinkedIn de ninguna forma, generar versiones nuevas a pedido (Abel edita directo en Notion) ni interactuar (likes, comentarios).
+
+Corre los lunes en GitHub Actions. Modelo: Claude Haiku 5.5, con la capa gratuita de Gemini de respaldo (~USD 0,04 por mes).
 
 ## Estado del proceso
 
 | # | Fase | Estado |
 |---|------|--------|
 | 1 | [Definición del problema](docs/01-definicion-del-problema.md) · [Guía de voz](docs/guia-de-voz.md) | ✅ Aprobada |
-| 2 | [Visión y requisitos](docs/02-vision-y-requisitos.md) (historias, criterios de aceptación, reglas de contenido, RNF, métricas) | ✅ Aprobada |
-| 3 | [Diseño del agente](docs/03-diseno-del-agente.md) (validación de la API de LinkedIn, arquitectura, protocolo de email, modelo, seguridad, evals, trazabilidad) | ✅ Aprobada |
-| 4 | [Plan de tareas por hitos](docs/04-plan-de-tareas.md) (walking skeleton primero, 6 hitos, trazabilidad a HU y RNF) | ✅ Aprobada |
-| 5 | Implementación y validación | 🚧 En curso (H0) |
+| 2 | [Visión y requisitos](docs/02-vision-y-requisitos.md) (historias, criterios de aceptación, reglas de contenido, RNF, métricas) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
+| 3 | [Diseño del agente](docs/03-diseno-del-agente.md) (arquitectura con Notion, modelo, seguridad, evals, trazabilidad) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
+| 4 | [Plan de tareas por hitos](docs/04-plan-de-tareas.md) (walking skeleton primero, 5 hitos, trazabilidad a HU y RNF) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
+| 5 | Implementación y validación | ⏸️ En pausa hasta aprobar el cambio de alcance |
 
 ## Premisas fijas
 
-- **Humano en el circuito:** el agente propone y Abel aprueba. Nada se publica sin su OK explícito.
+- **Humano en el circuito:** el agente propone y Abel publica. El agente no tiene ningún acceso a LinkedIn.
 - **No es para ser influencer:** cada post refuerza el perfil profesional.
 - **Un idioma por post:** español e inglés van por separado, nunca juntos.
 - **No inventar:** cada afirmación tiene que poder defenderse en una entrevista.
 - **Confidencialidad:** se siguen las reglas del perfil (no nombrar al cliente actual, no anclar la identidad a la banca).
-- **Legal:** solo la API oficial de LinkedIn. Nada de scraping ni de automatizar el navegador.
-- **Privacidad:** al modelo no se le envían datos de contacto. Las credenciales van en GitHub Secrets.
+- **Legal:** el agente no toca LinkedIn: ni API, ni scraping, ni navegador automatizado.
+- **Privacidad:** al modelo no se le envían datos de contacto. Las credenciales van en GitHub Secrets. La integración de Notion ve solo la página del agente.
 
 ## Caso de estudio: bitácora del proyecto
 
@@ -54,10 +66,15 @@ Este repositorio documenta el diseño y la construcción del agente con **Spec D
 | 2026-12-21 | 3 | **Abel aprueba la Fase 3.** |
 | 2026-12-21 | 4 | Borrador de la Fase 4: 6 hitos. **H0** cimientos y spike de LinkedIn sin publicar; **H1** walking skeleton de punta a punta, con una prueba de voz (Haiku 5.5 contra Opus 5.5, 3 temas que puntúa Abel) como compuerta y el **primer post real como cierre**; **H2** verificación y evaluación completas, antes de sumar fuentes porque más fuentes es más riesgo de confidencialidad; **H3** fuentes, tema, inglés y visual; **H4** cambios por email, GIF, Gemini y errores; **H5** métricas y trazabilidad. El corte 2 queda en el backlog. |
 | 2026-12-21 | 4 | **Abel aprueba la Fase 4** sin cambios: orden de los hitos, walking skeleton en el H1 con la prueba de voz como compuerta y el primer post real como cierre. Arranca la Fase 5 por el H0. |
+| 2026-12-21 | 5 | Antes de arrancar el H0, Abel pregunta por qué hace falta una Página de LinkedIn. Para publicar por API, LinkedIn exige una app de desarrollador asociada a una Página de empresa, además de renovar el token cada 60 días. |
+| 2026-12-21 | 2–4 | **Cambio de alcance (decisión de Abel):** el agente solo genera el borrador original y lo deja en **Notion**; Abel lo edita ahí y **lo publica él mismo**. Se van la API de LinkedIn (app, Página, token y spike), el email (IMAP, protocolo de `OK` y órdenes), el ciclo de cambios (HU-10), la publicación en inglés por el agente (HU-12), el workflow `publicar` y la rama `estado`: el estado vive en Notion. Las ideas y las métricas se cargan en bases de Notion. El horario de las 9:00 queda como sugerencia, con la programación nativa de LinkedIn. Costo estimado: ~USD 0,04 por mes con Haiku 5.5. |
+| 2026-12-21 | 2–3 | **Aviso del borrador:** una mención a Abel en la página de Notion (se valida en el H0). Si una integración no puede notificar así, un email de una línea con el link. |
+| 2026-12-21 | 2–3 | **Sin lista de términos prohibidos** (decisión de Abel): se descartan el Secret `TERMINOS_PROHIBIDOS` y su chequeo en CI. El código sigue frenando emails y teléfonos por patrón. La confidencialidad del cliente la cubren la revisión del modelo, el set de evaluación y la revisión de Abel antes de publicar. Lo que Abel edita en Notion no se vuelve a verificar. |
+| 2026-12-21 | 4 | Plan replanificado en **5 hitos**: H0 cimientos y Notion; H1 walking skeleton (cierra con el primer post publicado por Abel desde un borrador del agente); H2 verificación y evaluación; H3 fuentes, tema, ideas, inglés y visual; H4 robustez y métricas. |
 
 ### Próximo paso
 
-Fase 5, **H0** del [plan de la Fase 4](docs/04-plan-de-tareas.md) (cimientos y spike de LinkedIn sin publicar). El asistente presenta la propuesta del H0 y Abel la aprueba antes de escribir código.
+Abel revisa el cambio de alcance en las Fases [2](docs/02-vision-y-requisitos.md), [3](docs/03-diseno-del-agente.md) y [4](docs/04-plan-de-tareas.md). Con su OK se arranca el **H0** nuevo (cimientos y Notion).
 
 ### Cómo retomar en otro chat
 

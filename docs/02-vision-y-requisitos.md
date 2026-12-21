@@ -1,32 +1,32 @@
 # Fase 2 · Visión y requisitos
 
-_Estado: ✅ Aprobada (2026-12-21)_
+_Estado: ✅ Aprobada (2026-12-21) · 🔄 Cambio de alcance del 2026-12-21 (borrador en Notion y publicación manual), en revisión_
 
 ## Visión
 
-> **Que el trabajo real de Abel se vea en LinkedIn sin que eso le robe horas.** Una vez por semana recibe por email un borrador con su voz, sobre algo que construyó o aprendió, con cada afirmación respaldada. Lo revisa en 10 minutos o menos y, con un "OK", queda publicado.
+> **Que el trabajo real de Abel se vea en LinkedIn sin que eso le robe horas.** Una vez por semana encuentra en Notion un borrador con su voz, sobre algo que construyó o aprendió, con cada afirmación respaldada. Lo revisa y lo ajusta en 10 minutos o menos, y lo publica él mismo.
 
 **Usuario:** Abel (único usuario). PM con 6+ años y perfil de Applied AI. Busca que lo contraten más rápido, no ser influencer.
 
 ## Recorrido del agente (story map)
 
-| Configurar | Elegir tema | Redactar | Verificar | Aprobar | Publicar | Aprender |
+| Configurar | Elegir tema | Redactar | Verificar | Entregar | Publicar | Aprender |
 |---|---|---|---|---|---|---|
-| HU-01 Setup de cuentas | HU-02 Fuentes | HU-05 Post en español | HU-08 Confidencialidad | HU-09 Email de borrador | HU-11 Publicación con OK | HU-13 Registro de visualizaciones |
-| HU-15 Corrida semanal | HU-03 Banco de ideas | HU-06 Versión en inglés | HU-16 Set de evaluación | HU-10 Ciclo de cambios | HU-12 Publicar en inglés _(corte 2)_ | HU-14 Informe de formatos _(corte 2)_ |
+| HU-01 Setup de cuentas | HU-02 Fuentes | HU-05 Post en español | HU-08 Confidencialidad | HU-09 Borrador en Notion | HU-11 Publicación manual | HU-13 Registro de visualizaciones |
+| HU-15 Corrida semanal | HU-03 Banco de ideas | HU-06 Versión en inglés | HU-16 Set de evaluación | ~~HU-10 Ciclo de cambios~~ | ~~HU-12 Publicar en inglés~~ | HU-14 Informe de formatos _(corte 2)_ |
 | | HU-04 Elección del tema | HU-07 Visual | | | | |
 
-**Corte 1 (walking skeleton):** de la HU-01 a la HU-11, más la HU-13, la HU-15 y la HU-16.
-**Corte 2:** HU-12 y HU-14.
+**Corte 1 (walking skeleton):** de la HU-01 a la HU-09, más la HU-11, la HU-13, la HU-15 y la HU-16.
+**Corte 2:** HU-14.
+**Fuera de alcance desde el 2026-12-21:** HU-10 y HU-12 (Abel edita en Notion y publica él mismo).
 
 ## Historias de usuario y criterios de aceptación
 
 ### HU-01 · Setup de cuentas
-**Como** Abel, **quiero** una guía paso a paso para conectar LinkedIn, Gmail y el modelo, **para** dejar el agente funcionando sin exponer credenciales.
-- CA1: La guía cubre la app de LinkedIn (producto "Share on LinkedIn" y permiso `w_member_social`), la contraseña de aplicación de Gmail y la clave del modelo, con links directos.
+**Como** Abel, **quiero** una guía paso a paso para conectar Notion, GitHub y el modelo, **para** dejar el agente funcionando sin exponer credenciales.
+- CA1: La guía cubre la integración interna de Notion, la clave del modelo y el token de solo lectura de GitHub, con links directos.
 - CA2: Las credenciales quedan solo en GitHub Secrets o en un `.env` local que está en `.gitignore`.
-- CA3: El agente avisa por email **7 días antes** de que venza el token de LinkedIn (dura 60 días) y la guía explica cómo renovarlo.
-- CA4: Los permisos son los mínimos: publicar en el perfil de Abel y leer su perfil básico. Ninguno para leer mensajes, conexiones ni actuar sobre otras cuentas.
+- CA3: Los permisos son los mínimos: la integración de Notion ve solo la página del agente y el token de GitHub solo lee los repos de agentes. **El agente no tiene ningún acceso a LinkedIn.**
 
 ### HU-02 · Fuentes de contenido
 **Como** Abel, **quiero** que el agente saque los temas de mi trabajo real, **para** que cada post muestre algo que sé hacer.
@@ -37,15 +37,15 @@ _Estado: ✅ Aprobada (2026-12-21)_
 
 ### HU-03 · Banco de ideas
 **Como** Abel, **quiero** sumar ideas cuando se me ocurren, **para** que el agente tenga material más allá de los repos.
-- CA1: Abel suma una idea respondiendo cualquier email del agente con una línea `idea: <texto>`, o editando `config/ideas.md` en el repo.
+- CA1: Abel suma una idea como fila en la base **Ideas** de Notion, o editando `config/ideas.md` en el repo.
 - CA2: Cada idea queda con fecha, tipo (charla, grupo de SDD, opinión, trabajo actual) y estado (pendiente / usada).
-- CA3: Si una línea no se entiende, llega un aviso con esa línea.
+- CA3: Una idea sin tipo se toma como "opinión".
 
 ### HU-04 · Elección del tema semanal
 **Como** Abel, **quiero** que el agente elija un buen tema cada semana, **para** no tener que pensarlo yo.
 - CA1: Prioridad de fuentes: (1) repos y agentes, (2) charlas y grupo de SDD, (3) opiniones de producto e IA, (4) trabajo actual anonimizado. La 4 solo se usa si no queda nada en las otras.
 - CA2: No repite un tema ya publicado ni el mismo tipo de post (hito, muestra de proyecto, explicativo, opinión) dos semanas seguidas.
-- CA3: El email del borrador dice por qué eligió el tema y propone **2 temas alternativos**. Abel puede pedir uno con `tema 2`.
+- CA3: La página del borrador dice por qué eligió el tema y propone **2 temas alternativos** como referencia. Las alternativas no usadas siguen disponibles para las semanas siguientes.
 
 ### HU-05 · Post en español
 **Como** Abel, **quiero** un borrador con mi voz, **para** publicarlo casi sin tocarlo.
@@ -58,14 +58,13 @@ _Estado: ✅ Aprobada (2026-12-21)_
 **Como** Abel, **quiero** una versión en inglés por separado, **para** tenerla lista si decido publicar en inglés.
 - CA1: Es un post aparte, nunca mezclado con el español.
 - CA2: Es una adaptación natural, no una traducción literal, y dice lo mismo: no agrega ni quita afirmaciones.
-- CA3: Va en el mismo email, debajo del español, marcada como "no se publica".
+- CA3: Va en la misma página de Notion, debajo del español. Si Abel la quiere publicar, la copia de ahí.
 - CA4: Queda guardada junto con el post en español.
 
 ### HU-07 · Visual
 **Como** Abel, **quiero** saber qué imagen o GIF acompaña mejor el post, **para** sumar el visual sin pensarlo.
 - CA1: El borrador sugiere un visual concreto (por ejemplo: "GIF del agente corriendo", "captura del email de alertas") o "sin visual".
-- CA2: Si Abel adjunta una imagen o un GIF en su respuesta de aprobación, se publica con el post.
-- CA3: Si no adjunta nada, se publica solo el texto.
+- CA2: Abel suma el visual él mismo al publicar y registra cuál usó en la base Posts.
 
 ### HU-08 · Verificación de confidencialidad y veracidad
 **Como** Abel, **quiero** que el agente revise el borrador antes de mandármelo, **para** no publicar algo que no pueda defender o que no deba decir.
@@ -75,47 +74,41 @@ _Estado: ✅ Aprobada (2026-12-21)_
   - no nombra al cliente actual ni insinúa sus relaciones comerciales;
   - no menciona la tensión metodológica en el cliente;
   - no ancla la identidad de Abel a la banca.
-- CA4: Una parte de la verificación es código determinístico: una lista de términos prohibidos (nombres de clientes, de sus clientes, datos de contacto). Si aparece uno, el borrador no se envía: se regenera, y si vuelve a fallar, llega con ⛔ y el motivo.
-- CA5: El email muestra el resultado de la verificación.
+- CA4: Una parte de la verificación es código determinístico: el límite de caracteres, ningún email ni teléfono (por patrón) y ningún número que no esté en las fuentes. Si falla, el borrador se regenera, y si vuelve a fallar, llega con ⛔ y el motivo. _La lista de términos prohibidos en un Secret se descartó el 2026-12-21 (decisión de Abel): la confidencialidad del cliente la cubren la revisión del modelo (CA3), el set de evaluación (HU-16) y la revisión de Abel antes de publicar._
+- CA5: La página del borrador muestra el resultado de la verificación.
 
-### HU-09 · Email de borrador
-**Como** Abel, **quiero** recibir el borrador por email, **para** revisarlo sin entrar a otra herramienta.
-- CA1: Incluye:
-  - el post en español, listo para copiar;
+### HU-09 · Borrador en Notion
+**Como** Abel, **quiero** encontrar el borrador en Notion, **para** revisarlo y editarlo ahí mismo.
+- CA1: Cada semana se crea una página en la base **Posts** con:
+  - el post en español, listo para editar y copiar;
   - la versión en inglés;
   - el visual sugerido;
   - las fuentes citadas;
   - las advertencias de la verificación;
-  - el porqué del tema y las 2 alternativas;
-  - cómo responder.
-- CA2: Cada borrador tiene un código (por ejemplo, `#P07`).
-- CA3: Se lee y se decide en 10 minutos o menos.
+  - el porqué del tema y las 2 alternativas.
+- CA2: Cada borrador tiene un código (por ejemplo, `P07`).
+- CA3: La página menciona a Abel para que le llegue la notificación de Notion. Si una integración no puede notificar así (se valida en el H0), llega un email de una línea con el link.
+- CA4: Se lee, se ajusta y se decide en 10 minutos o menos.
+- CA5: El agente no toca el texto de una página después de crearla: lo que Abel edita es suyo. El borrador original queda guardado en la misma página.
 
-### HU-10 · Ciclo de cambios
-**Como** Abel, **quiero** pedir cambios respondiendo el email, **para** ajustar el post sin reescribirlo.
-- CA1: Si Abel responde con comentarios, llega una nueva versión que cambia **solo** lo pedido (reescrituras dirigidas, no completas) y marca qué cambió.
-- CA2: Si Abel responde con el texto ya editado por él, ese texto es el que se publica, tal cual.
-- CA3: No hay límite de vueltas. Cada versión queda guardada.
+### ~~HU-10 · Ciclo de cambios~~ _(fuera de alcance desde el 2026-12-21)_
+Abel edita el borrador directamente en Notion. El agente solo genera el borrador original.
 
-### HU-11 · Publicación con OK
-**Como** Abel, **quiero** que el agente publique por mí solo cuando lo apruebo, **para** ahorrarme el paso sin perder el control.
-- CA1: **Solo** publica ante una respuesta de Abel, desde su email, con `OK` y el código del borrador. Cualquier otra respuesta no publica.
-- CA2: Publica la última versión aprobada en español, en el perfil de Abel, con visibilidad pública.
-- CA3: Publica el **martes o el miércoles a las 9:00 AR**, el que venga primero después del OK. Si el OK llega después del miércoles a las 9:00, publica el martes siguiente.
-- CA4: Confirma por email con el link al post. Si falla, avisa con el motivo y no reintenta más de 2 veces.
-- CA5: Un borrador sin respuesta no se publica nunca. A la semana siguiente queda vencido y llega el próximo.
-- CA6: Nunca publica dos veces el mismo borrador.
+### HU-11 · Publicación manual
+**Como** Abel, **quiero** publicar yo el post cuando lo decido, **para** tener el control total sin depender de una API.
+- CA1: El agente **nunca** publica ni tiene acceso a LinkedIn.
+- CA2: Abel copia el texto de Notion, suma el visual si quiere y lo publica o lo programa en LinkedIn. Sugerencia: martes o miércoles a las 9:00 AR, con la programación nativa de LinkedIn.
+- CA3: Al publicar, Abel pega el link en la propiedad **Link** y cambia el estado a **Publicado**.
+- CA4: Si un borrador sigue en estado Borrador cuando se genera el siguiente, pasa a **Sin publicar** y su tema vuelve a estar disponible.
 
-### HU-12 · Publicar la versión en inglés _(corte 2)_
-**Como** Abel, **quiero** publicar la versión en inglés cuando lo decida, **para** llegar a otro público sin que el agente vuelva a redactar.
-- CA1: Se publica solo si Abel responde `OK EN #código`, como un post aparte.
-- CA2: Se publica al menos 1 día después de la versión en español, para no competir con ella.
+### ~~HU-12 · Publicar la versión en inglés~~ _(fuera de alcance desde el 2026-12-21)_
+Si Abel quiere publicar la versión en inglés, la copia de la misma página.
 
 ### HU-13 · Registro de visualizaciones
 **Como** Abel, **quiero** que quede registrado cuántas visualizaciones tuvo cada post, dentro y fuera de mi red, **para** medir si funciona.
 - CA1: Por cada post se registran, a los 7 días, los mismos datos que muestra "Ver estadísticas": impresiones, % en la red / % fuera de la red y miembros alcanzados.
-- CA2: El agente toma el dato de la API de LinkedIn si lo permite (se valida en la Fase 3). Si no, se lo pide a Abel por email y él responde en una línea: `#P07 1368 51 788` (impresiones, % fuera de la red, alcance).
-- CA3: Cada post guarda sus atributos de formato: tema, fuente, tipo, largo, si lleva visual (y cuál), día y hora, para cruzarlos después.
+- CA2: Abel carga los datos en las propiedades de la fila del post en Notion (impresiones, % fuera de la red, alcance). A los 7 días de publicado, si faltan, el agente se lo recuerda con una mención en la página.
+- CA3: Cada post guarda sus atributos de formato como propiedades: tema, fuente, tipo, largo, si lleva visual (y cuál), día y hora, para cruzarlos después.
 
 ### HU-14 · Informe de formatos _(corte 2)_
 **Como** Abel, **quiero** saber qué tipo de post funciona mejor, **para** que el agente lo tenga en cuenta.
@@ -126,9 +119,9 @@ _Estado: ✅ Aprobada (2026-12-21)_
 ### HU-15 · Corrida semanal automática
 **Como** Abel, **quiero** que el agente corra solo, **para** no tener que acordarme.
 - CA1: Una vez por semana genera el borrador en GitHub Actions.
-- CA2: Revisa a diario las respuestas de Abel (OK, cambios, ideas, vistas).
-- CA3: Si una corrida falla, Abel recibe un email de error.
-- CA4: El estado (posts, versiones, ideas, métricas) se conserva entre corridas.
+- CA2: En cada corrida lee la base Posts (estados, links, métricas) y la base Ideas.
+- CA3: Si una corrida falla, Abel recibe la notificación de GitHub del workflow fallido.
+- CA4: El estado (posts, ideas, métricas) vive en las bases de Notion.
 
 ### HU-16 · Set de evaluación
 **Como** Abel, **quiero** comprobar que los borradores suenan a mí y respetan las reglas antes de confiar en el agente, **para** no tener que reescribirlos.
@@ -169,11 +162,11 @@ _Estado: ✅ Aprobada (2026-12-21)_
 
 | ID | Requisito |
 |---|---|
-| RNF-01 | **Costo mínimo**: GitHub Actions, Gmail y la API de LinkedIn sin cargo. El modelo, con pago por uso y estimado en menos de USD 1 por mes (son 4 posts por mes). |
-| RNF-02 | **Humano en el circuito**: ningún camino del código publica sin un OK explícito y válido (HU-11 CA1). Esta regla tiene un test. |
-| RNF-03 | **Privacidad y seguridad**: perfil sin datos de contacto al modelo; credenciales solo en GitHub Secrets o `.env` local; el buzón se abre en solo lectura y solo se aceptan órdenes desde el email de Abel; los emails solo se envían a Abel; permisos mínimos en LinkedIn. |
-| RNF-04 | **Legalidad**: solo la API oficial de LinkedIn. Nada de scraping, automatizar el navegador ni interactuar automáticamente (likes, comentarios). |
-| RNF-05 | **Trazabilidad**: cada post guarda sus fuentes, sus versiones, quién y cuándo lo aprobó, y su link publicado. |
+| RNF-01 | **Costo mínimo**: GitHub Actions y Notion sin cargo. El modelo, con pago por uso y estimado en menos de USD 1 por mes (son 4 posts por mes). |
+| RNF-02 | **Humano en el circuito**: el agente no tiene ningún acceso a LinkedIn; publicar es siempre una acción de Abel (HU-11 CA1). El agente no toca el texto que Abel edita, y eso tiene un test. |
+| RNF-03 | **Privacidad y seguridad**: perfil sin datos de contacto al modelo; credenciales solo en GitHub Secrets o `.env` local; la integración de Notion ve solo la página del agente; si hay emails, solo se envían a Abel. |
+| RNF-04 | **Legalidad**: el agente no toca LinkedIn. Nada de API, scraping, automatizar el navegador ni interactuar automáticamente (likes, comentarios). |
+| RNF-05 | **Trazabilidad**: cada post guarda sus fuentes, el borrador original tal como lo generó el agente y su link publicado. |
 | RNF-06 | **Calidad técnica desde el día 1**: pruebas y CI. |
 
 ## Métricas de éxito (8 semanas desde la puesta en marcha)
@@ -192,7 +185,9 @@ La fuera de la red es la métrica que más importa: son las personas que no te c
 
 ## Preguntas
 
-- [x] **Horario de publicación** (aprobado por Abel el 2026-12-21): el borrador llega el **lunes a la mañana** y, con el OK, se publica el **martes o el miércoles a las 9:00 AR** (el que venga primero). Se aplica en la HU-11 CA3.
+- [x] **Horario de publicación** (aprobado por Abel el 2026-12-21): el borrador llega el **lunes a la mañana** y se publica el **martes o el miércoles a las 9:00 AR**. Desde el cambio de alcance, el horario es una sugerencia: publica Abel (HU-11 CA2).
 - [x] **Línea base** (datos de Abel, 2026-12-21): 5 posts, mediana de 842 impresiones, 45 % fuera de la red en promedio.
 - [x] **Objetivo a 8 semanas** (aprobado el 2026-12-21): mediana de **≥ 1.000 impresiones** y **≥ 50 % fuera de la red**.
-- [x] **Términos prohibidos (HU-08 CA4)** (aprobado el 2026-12-21): la lista incluye el nombre del cliente, sus clientes y los datos de contacto de Abel. La arma el asistente desde el perfil y Abel la revisa en la implementación.
+- [x] **Términos prohibidos (HU-08 CA4)** (aprobado el 2026-12-21): la lista incluye el nombre del cliente, sus clientes y los datos de contacto de Abel. La arma el asistente desde el perfil y Abel la revisa en la implementación. _Descartada el 2026-12-21 (decisión de Abel): ver HU-08 CA4._
+- [x] **Cambio de alcance** (decisión de Abel, 2026-12-21): el agente solo genera el borrador original y lo deja en Notion; Abel lo edita y lo publica él mismo. Sin ciclo de cambios (HU-10) ni publicación por API (HU-11 y HU-12).
+- [ ] **Aprobación del cambio de alcance en esta fase** (Abel).

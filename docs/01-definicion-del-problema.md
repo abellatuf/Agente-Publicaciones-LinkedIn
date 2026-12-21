@@ -45,8 +45,10 @@ Un agente que, **una vez por semana**:
 2. Redacta el post **en español** y una versión **en inglés por separado**. Nunca los dos idiomas en el mismo post. Al principio se publica solo la versión en español; la inglesa queda guardada por si Abel decide publicarla más adelante.
 3. Escribe con la **voz de Abel**, según la [guía de voz](guia-de-voz.md) extraída de sus posts anteriores.
 4. Verifica las reglas de confidencialidad y de "no inventar" antes de mandarle el borrador.
-5. Le manda el borrador **por email**. Abel responde "OK" o pide cambios.
-6. Publica **solo** con su OK.
+5. Deja el borrador en una página de **Notion**, donde Abel lo edita.
+6. Abel lo publica él mismo en LinkedIn. El agente nunca publica.
+
+_Los pasos 5 y 6 cambiaron el 2026-12-21 (cambio de alcance, ver la bitácora). Antes: borrador por email y publicación por API con el OK de Abel._
 
 ## Métricas de éxito
 
@@ -56,7 +58,7 @@ Un agente que, **una vez por semana**:
 ## Fuera de alcance
 
 - Crecer como influencer, ganar seguidores o interactuar automáticamente (comentar, dar likes, responder).
-- Publicar sin aprobación explícita.
+- Publicar en LinkedIn: lo hace Abel (desde el cambio de alcance del 2026-12-21).
 - Scraping de LinkedIn o automatizar el navegador.
 - Publicar en dos idiomas en un mismo post.
 

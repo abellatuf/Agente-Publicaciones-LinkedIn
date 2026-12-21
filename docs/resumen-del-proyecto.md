@@ -4,7 +4,7 @@
 
 ## Qué es
 
-Un agente que arma publicaciones de LinkedIn a partir del trabajo real de Abel (repos, charlas, aprendizajes) y las publica **solo con su aprobación**.
+Un agente que, una vez por semana, arma un **borrador de post de LinkedIn** a partir del trabajo real de Abel (repos, charlas, aprendizajes) y lo deja en **Notion**. Abel lo edita ahí y **lo publica él mismo**. El agente nunca publica ni tiene acceso a LinkedIn.
 
 **Objetivo:** que lo contraten más rápido. **No** es para ser influencer.
 
@@ -23,18 +23,18 @@ Un agente que arma publicaciones de LinkedIn a partir del trabajo real de Abel (
 | # | Fase | Estado |
 |---|---|---|
 | 1 | [Definición del problema](01-definicion-del-problema.md) + [Guía de voz](guia-de-voz.md) | ✅ Aprobada |
-| 2 | [Visión y requisitos](02-vision-y-requisitos.md) | ✅ Aprobada |
-| 3 | [Diseño del agente](03-diseno-del-agente.md) | ✅ Aprobada |
-| 4 | [Plan de tareas por hitos](04-plan-de-tareas.md) | ✅ Aprobada |
-| 5 | Implementación y validación | 🚧 En curso (H0) |
+| 2 | [Visión y requisitos](02-vision-y-requisitos.md) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
+| 3 | [Diseño del agente](03-diseno-del-agente.md) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
+| 4 | [Plan de tareas por hitos](04-plan-de-tareas.md) | ✅ Aprobada · 🔄 cambio de alcance en revisión |
+| 5 | Implementación y validación | ⏸️ En pausa hasta aprobar el cambio de alcance |
 
-**Próximo paso:** Fase 5, **H0** del [plan](04-plan-de-tareas.md) (cimientos y spike de LinkedIn sin publicar). El asistente presenta la propuesta del H0 y Abel la aprueba antes de escribir código.
+**Próximo paso:** Abel revisa el cambio de alcance (borrador en Notion y publicación manual) en las Fases 2, 3 y 4. Con su OK se arranca el **H0** nuevo (cimientos y Notion).
 
 ## Decisiones clave
 
 **Producto**
-- **1 post por semana.** El borrador llega el **lunes** por email; con el OK, se publica el **martes o el miércoles a las 9:00 AR**.
-- Cada post se genera **en español y en inglés por separado**, nunca mezclados. Se publica en español; el inglés queda guardado (publicarlo es el corte 2).
+- **1 post por semana.** El borrador llega el **lunes** a Notion. Abel lo edita y lo publica él mismo; sugerencia: **martes o miércoles a las 9:00 AR**, con la programación nativa de LinkedIn.
+- Cada post se genera **en español y en inglés por separado**, nunca mezclados, en la misma página de Notion. Si Abel quiere publicar el inglés, lo copia de ahí.
 - **Fuentes, por prioridad:**
   1. repos y agentes;
   2. charlas y grupo de SDD;
@@ -59,37 +59,37 @@ Un agente que arma publicaciones de LinkedIn a partir del trabajo real de Abel (
 - Objetivo a 8 semanas: **mediana ≥ 1.000 impresiones** y **≥ 50 % fuera de la red**.
 - Hallazgo: **las reacciones no predicen el alcance**. Los posts de opinión con experiencia propia son los que más llegaron fuera de la red.
 
-**Aprobación y publicación**
-- Por **email**. Solo `OK`, sola en la primera línea y respondiendo al borrador `#Pnn`, publica. Los comentarios generan una nueva versión.
-- Otras órdenes por email:
-  - `tema 2`: rehace el borrador con otro tema;
-  - `idea: ...`: suma una idea al banco;
-  - `#P07 1368 51 788`: registra las métricas.
-- **API oficial de LinkedIn** (producto self-serve *Share on LinkedIn*, `w_member_social`). Admite GIFs de hasta 250 cuadros.
-- El token dura **60 días**, sin renovación automática. El agente avisa 7 días antes y se renueva con un script en ~3 minutos.
-- Las **métricas se cargan por email**: la API no da el desglose dentro / fuera de la red.
-- **No hay post de prueba:** el primer post real valida la API. Si falla, Abel lo publica a mano.
+**Entrega y publicación (cambio de alcance del 2026-12-21)**
+- El borrador es una página en la base **Posts** de Notion: post en español, versión en inglés, visual sugerido, fuentes, advertencias, porqué del tema y 2 alternativas, y el borrador original plegado.
+- La página **menciona a Abel** para que le llegue la notificación. Si una integración no puede notificar así (se valida en el H0), llega un email de una línea con el link.
+- Abel edita, publica o programa en LinkedIn, pega el link y pasa el estado a **Publicado**. El agente no toca el texto después de crearlo.
+- Sin ciclo de cambios: Abel edita directo. Un borrador no publicado pasa a **Sin publicar** cuando llega el siguiente.
+- **Ideas:** base Ideas de Notion. **Métricas:** propiedades de la fila del post; a los 7 días, si faltan, el agente se lo recuerda con una mención.
+- **No se usa la API de LinkedIn:** exigía una app asociada a una Página de empresa, renovar el token cada 60 días y no daba el % fuera de la red.
 
 **Técnica**
 - Es un **flujo, no un agente autónomo**: el código decide y el modelo redacta y revisa. Las reglas críticas son código con tests:
-  - nunca publicar sin OK;
-  - términos prohibidos (en el Secret `TERMINOS_PROHIBIDOS`);
-  - límite de 3.000 caracteres.
-- Tres corridas en **GitHub Actions**: `generar` (lunes), `leer-respuestas` (diaria) y `publicar` (martes y miércoles).
-- **Disparo solo con GitHub:** cron cada 30 min entre las 6:00 y las 9:00 AR. La primera corrida que arranca en la hora previa espera hasta las 9:00 y publica.
-- **Modelo:** Haiku 5.5 como principal (~USD 0,12 por mes) y la capa gratuita de Gemini como respaldo, con la cadena de respaldo y los reintentos del agente de ofertas. Antes del uso real, el set de evaluación compara Haiku con Opus 5.5 (~USD 4,7 por mes); si Haiku no da la voz, se vuelve a decidir.
-- Stack: TypeScript con Node 24 (sin build), `@anthropic-ai/sdk`, Vitest, CI en cada push y estado en la rama `estado`. Reutiliza los módulos de Gmail del agente de ofertas (IMAP en solo lectura, SMTP con destinatario fijo).
-- **Secrets:** `LINKEDIN_ACCESS_TOKEN`, `GMAIL_USER`, `GMAIL_APP_PASSWORD` (una contraseña de aplicación nueva), `GH_REPOS_TOKEN` (solo lectura de los repos de agentes), `ANTHROPIC_API_KEY` (clave aparte, "Agente LinkedIn"), `GEMINI_API_KEY` (respaldo) y `TERMINOS_PROHIBIDOS`.
+  - límite de 3.000 caracteres;
+  - ningún email ni teléfono (por patrón);
+  - ningún número que no esté en las fuentes;
+  - el texto de una página no se modifica después de crearla.
+- **Sin lista de términos prohibidos** (decisión de Abel): la confidencialidad del cliente la cubren la revisión del modelo, el set de evaluación y Abel al publicar.
+- Una sola corrida en **GitHub Actions**: `generar`, los lunes. Si falla, avisa la notificación de GitHub.
+- **Modelo:** Haiku 5.5 como principal (~USD 0,04 por mes) y la capa gratuita de Gemini como respaldo, con la cadena del agente de ofertas. Antes del uso real, el set de evaluación compara Haiku con Opus 5.5 (~USD 1,6 por mes); si Haiku no da la voz, se vuelve a decidir.
+- Stack: TypeScript con Node 24 (sin build), `@anthropic-ai/sdk`, Vitest, CI en cada push. El estado vive en Notion (sin rama `estado`). Reutiliza la integración con Notion de AgenteKPIs.
+- **Secrets:** `NOTION_TOKEN`, `GH_REPOS_TOKEN` (solo lectura de los repos de agentes), `ANTHROPIC_API_KEY` (clave aparte, "Agente LinkedIn") y `GEMINI_API_KEY` (respaldo). **Variables:** `NOTION_POSTS_DB`, `NOTION_IDEAS_DB` y `NOTION_USUARIO_ID`. Gmail solo si la mención no notifica.
+- **Plan:** 5 hitos. H0 cimientos y Notion; H1 walking skeleton (cierra con el primer post publicado por Abel); H2 verificación y evaluación; H3 fuentes, tema, ideas, inglés y visual; H4 robustez y métricas.
 
 ## Decidido el 2026-12-21
 
 - **Clave de API aparte** ("Agente LinkedIn") en la misma organización de Claude, para ver en Usage el gasto de cada agente por separado.
 - **Modelo:** Haiku 5.5 como principal y Gemini gratis de respaldo (clave en un proyecto de Google Cloud propio, para no compartir los 20 pedidos por día). Con eso se aprobó la Fase 3.
 - **Fase 4 aprobada:** 6 hitos (H0 a H5), walking skeleton en el H1 con la prueba de voz como compuerta y el primer post real como cierre.
+- **Cambio de alcance:** borrador en Notion, Abel edita y publica a mano, sin ciclo de cambios, sin API de LinkedIn ni email, y sin lista de términos prohibidos. Plan replanificado en 5 hitos. _En revisión._
 
 ## Datos que no van al repo
 
-- Datos de contacto de Abel y nombres de clientes: solo en el perfil privado y en el Secret `TERMINOS_PROHIBIDOS`.
+- Datos de contacto de Abel y nombres de clientes: solo en el perfil privado.
 - El perfil profesional completo está en la compu de Abel (`Documents/Abel_Latuf_Professional_Profile.md`). Al modelo se le envía una versión **sin datos de contacto**.
 
 ## Instrucciones sugeridas para el Proyecto
