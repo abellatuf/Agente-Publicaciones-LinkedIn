@@ -16,9 +16,9 @@ Leída en la documentación oficial (learn.microsoft.com/linkedin).
 
 | Pregunta | Lo que dice la documentación | Impacto en el diseño |
 |---|---|---|
-| ¿Se puede publicar en el perfil propio? | Sí. El producto self-serve **Share on LinkedIn** da `w_member_social`. Documenta `POST /v2/ugcPosts`. La **Posts API** (`/rest/posts`) "reemplaza a ugcPosts", pero sus ejemplos son de organizaciones. | Se usa `/rest/posts` con autor `urn:li:person:{id}`. Si no lo acepta, `/v2/ugcPosts`. **Se valida en la spike (H1).** |
-| ¿Cómo se obtiene el id de la persona? | Producto **Sign in with LinkedIn using OpenID Connect**: `GET /v2/userinfo` devuelve `sub`. La documentación no dice que `sub` sea el id de `urn:li:person`. | Se valida en la spike. |
-| ¿Imágenes y GIFs? | La **Images API** acepta `w_member_social` y dueños `urn:li:person`. Formatos: JPG, PNG y **GIF de hasta 250 cuadros**; menos de 36 millones de píxeles. No muestra un post de persona con imagen. | HU-07 viable. **Se valida en la spike con un GIF real.** |
+| ¿Se puede publicar en el perfil propio? | Sí. El producto self-serve **Share on LinkedIn** da `w_member_social`. Documenta `POST /v2/ugcPosts`. La **Posts API** (`/rest/posts`) "reemplaza a ugcPosts", pero sus ejemplos son de organizaciones. | Se usa `/rest/posts` con autor `urn:li:person:{id}`. Si no lo acepta, `/v2/ugcPosts`. **Se valida con la primera publicación real.** |
+| ¿Cómo se obtiene el id de la persona? | Producto **Sign in with LinkedIn using OpenID Connect**: `GET /v2/userinfo` devuelve `sub`. La documentación no dice que `sub` sea el id de `urn:li:person`. | Se valida antes de publicar, con `/v2/userinfo`. |
+| ¿Imágenes y GIFs? | La **Images API** acepta `w_member_social` y dueños `urn:li:person`. Formatos: JPG, PNG y **GIF de hasta 250 cuadros**; menos de 36 millones de píxeles. No muestra un post de persona con imagen. | HU-07 viable. **Se valida con el primer post que lleve GIF.** |
 | ¿Cuánto dura el token? | **60 días.** Los *refresh tokens* son solo para socios aprobados del Marketing Developer Platform. | Renovación manual cada ~60 días, con aviso 7 días antes (HU-01 CA3). Lleva unos 3 minutos. |
 | ¿Se pueden leer las métricas? | Existe `memberCreatorPostAnalytics` (permiso `r_member_postAnalytics`): impresiones y miembros alcanzados. **No hay desglose dentro / fuera de la red.** La documentación no dice qué producto da el permiso ni si requiere aprobación. | **Corte 1: registro por email** (HU-13 CA2). Incluso con la API, el % fuera de la red (la métrica principal) hay que cargarlo a mano. La API queda en el backlog. |
 | Límites | 150 pedidos por día por miembro. | Sobra: el agente hace menos de 10 por semana. |
@@ -44,7 +44,12 @@ Leída en la documentación oficial (learn.microsoft.com/linkedin).
 | `leer-respuestas` | Todos los días, y antes de `publicar` | Lee las respuestas de Abel y aplica las órdenes (ver Protocolo de email). Si hay pedidos de cambio, genera la nueva versión y la manda. |
 | `publicar` | Martes y miércoles 9:00 AR | Si el borrador de la semana tiene un OK válido y todavía no se publicó, lo publica, guarda el link y confirma por email. |
 
-**Disparo puntual.** En el agente de ofertas, GitHub demoró los cron hasta 17 horas. Para publicar a las 9:00, un servicio externo y gratuito dispara la corrida (cron-job.org llama a `workflow_dispatch` con un token que solo puede ejecutar workflows de este repo). El cron de GitHub queda de respaldo. Si `publicar` corre después de las 11:00, publica igual y avisa del atraso.
+**Disparo puntual, solo con GitHub** (decisión de Abel, 2026-12-21). En el agente de ofertas, GitHub demoró los cron hasta 17 horas, así que no alcanza con un único cron a las 9:00.
+- El workflow `publicar` tiene **varios cron, cada 30 minutos entre las 6:00 y las 9:00 AR**, los martes y miércoles.
+- La primera corrida que arranca **dentro de la hora previa a las 9:00** espera hasta las 9:00 y publica. Si arranca antes de esa hora, termina sin hacer nada.
+- Si todas las corridas llegan tarde, publica la primera que arranca después de las 9:00. Si eso pasa después de las 11:00, avisa del atraso.
+- `concurrency` en el workflow, más el estado del post, evitan publicar dos veces (HU-11 CA6).
+- Costo estimado: menos de 300 minutos de Actions por mes, dentro de los 2.000 gratuitos de una cuenta personal, compartidos con el agente de ofertas.
 
 ### Módulos
 
@@ -118,7 +123,6 @@ El perfil se envía **sin datos de contacto**, como en el agente de ofertas.
 | LinkedIn | `openid`, `profile`, `w_member_social`. Nada más. | `LINKEDIN_ACCESS_TOKEN` (Secret) + `LINKEDIN_TOKEN_VENCE` (Variable) |
 | Gmail | Contraseña de aplicación **nueva** ("Agente LinkedIn"), revocable sola, sin tocar la del agente de ofertas. IMAP en solo lectura; SMTP solo hacia Abel. | `GMAIL_USER`, `GMAIL_APP_PASSWORD` |
 | Repos de Abel | Token *fine-grained* de solo lectura (`contents: read`) sobre los 4 repos de agentes. | `GH_REPOS_TOKEN` |
-| Disparo externo | Token *fine-grained* con `actions: write` **solo** sobre este repo. Vive en cron-job.org. | Fuera de GitHub |
 | Claude | Clave de API. | `ANTHROPIC_API_KEY` |
 | Términos prohibidos | Lista de nombres que nunca se publican. | `TERMINOS_PROHIBIDOS` |
 
@@ -160,24 +164,31 @@ El perfil se envía **sin datos de contacto**, como en el agente de ofertas.
 | HU-12 _(corte 2)_ | `src/ordenes.ts`, corrida `publicar` |
 | HU-13 | `src/ordenes.ts`, pedido de métricas a los 7 días |
 | HU-14 _(corte 2)_ | `src/informe.ts` |
-| HU-15 | `.github/workflows/`, `src/estado.ts`, disparo externo |
+| HU-15 | `.github/workflows/` (con los cron escalonados de `publicar`), `src/estado.ts` |
 | HU-16 | `evals/` |
 
 ## Stack
 
 TypeScript ejecutado directo por Node 24 (sin build), SDK oficial de Anthropic (`@anthropic-ai/sdk`), Vitest, CI en cada push y GitHub Actions. Es el mismo stack que el agente de ofertas, para reutilizar sus módulos de Gmail (IMAP en solo lectura y SMTP con destinatario fijo) y el patrón de estado en la rama `estado`.
 
-## Riesgos que se validan primero (spike, H1)
+## Riesgos que se validan primero
 
 1. `/rest/posts` con autor persona y `w_member_social` (respaldo: `/v2/ugcPosts`).
 2. `sub` de `/v2/userinfo` como id de `urn:li:person`.
 3. Post de persona con GIF animado.
 4. Qué producto da `r_member_postAnalytics` y si es self-serve (solo para el backlog).
 
-La spike publica un post de prueba con **visibilidad solo para conexiones** y Abel lo borra a mano. Ver Preguntas abiertas.
+Sin llamar a la API se valida lo que no publica: el token, `/v2/userinfo` y la inicialización de la subida de imagen. **No hay post de prueba** (decisión de Abel, 2026-12-21): **el primer post real es la prueba** de los puntos 1 y 3.
+- Antes de publicarlo, el agente avisa en el email que es la primera publicación por API.
+- Si LinkedIn rechaza el pedido, no reintenta con variantes a ciegas: avisa con el error y Abel publica el post a mano. Después, Abel responde con el link y el agente lo registra igual que uno propio.
+- El GIF (punto 3) se valida con el primer post aprobado que lleve visual.
 
-## Preguntas abiertas
+## Preguntas
 
-1. **Modelo:** propongo **Opus 5.5** (~USD 2–3 por mes) y ajustar el RNF-01 a "menos de USD 5 por mes". La alternativa es Haiku 5.5 (menos de USD 0,10 por mes) con riesgo de más reescrituras. El set de evaluación permite comparar los dos.
-2. **Disparo externo:** propongo crear una cuenta gratuita en cron-job.org (la creás vos) para publicar a las 9:00 en punto.
-3. **Post de prueba en la spike:** para validar la API hay que publicar algo real. Propongo un post de prueba visible **solo para conexiones**, que borrás a mano al minuto. La alternativa es usar el primer post real como prueba, con tu OK.
+- [ ] **Modelo** (pendiente): Abel revisa el saldo de su crédito prepago de la API de Claude (USD 5, compartido con el agente de ofertas). Propuesta:
+  - crear una **clave de API aparte** ("Agente LinkedIn") en la misma organización, para ver el gasto de cada agente por separado;
+  - decidir entre Opus 5.5 y Haiku 5.5 con el set de evaluación (HU-16), que corre los dos modelos sobre los mismos temas y cuesta menos de USD 0,50.
+
+  Referencia: con Opus 5.5, el saldo de USD 5 alcanza para ~1,5 meses entre los dos agentes. Con Haiku 5.5, el gasto de este agente es casi nulo. Si se elige Opus, el RNF-01 pasa a "menos de USD 5 por mes".
+- [x] **Disparo** (decisión de Abel, 2026-12-21): **solo con GitHub**, con cron escalonados (ver Arquitectura). Se descarta cron-job.org.
+- [x] **Post de prueba** (decisión de Abel, 2026-12-21): no hay. **El primer post real es la prueba** (ver Riesgos que se validan primero).

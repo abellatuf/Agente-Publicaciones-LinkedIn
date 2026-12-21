@@ -45,7 +45,17 @@ Este repositorio documenta el diseño y la construcción del agente con **Spec D
 | 2026-12-21 | 3 | **API de LinkedIn validada en la documentación oficial:** se puede publicar con el producto self-serve *Share on LinkedIn* (`w_member_social`). Las imágenes aceptan GIF de hasta 250 cuadros. El token dura 60 días y no hay *refresh token* para cuentas personales. La API de métricas (`memberCreatorPostAnalytics`) da impresiones y alcance, pero **no el desglose dentro / fuera de la red**. Decisión de diseño: las métricas del corte 1 se registran por email. Quedan 3 puntos sin confirmar en la documentación, para la spike del H1. |
 | 2026-12-21 | — | Abel crea el repo [abellatuf/Agente-Publicaciones-LinkedIn](https://github.com/abellatuf/Agente-Publicaciones-LinkedIn) (privado) y se sube la spec. |
 | 2026-12-21 | 3 | Borrador de la Fase 3: un flujo con 3 corridas (`generar`, `leer-respuestas`, `publicar`), disparo externo para publicar a las 9:00 en punto (GitHub demora los cron), protocolo de email (`OK` solo en la primera línea es lo único que publica), Opus 5.5 para redactar y términos prohibidos en un Secret. |
+| 2026-12-21 | 3 | **Disparo solo con GitHub** (decisión de Abel): se descarta cron-job.org. El workflow `publicar` tiene cron cada 30 min entre las 6:00 y las 9:00 AR (martes y miércoles). La primera corrida que arranca en la hora previa espera hasta las 9:00 y publica. Si todas llegan tarde, publica la primera que arranca después de las 9:00. Si eso pasa después de las 11:00, avisa del atraso. `concurrency` y el estado evitan publicar dos veces. |
+| 2026-12-21 | 3 | **Sin post de prueba** (decisión de Abel): el primer post real valida la publicación por API. Si LinkedIn lo rechaza, el agente avisa y Abel lo publica a mano. El GIF se valida con el primer post que lleve visual. |
+| 2026-12-21 | 3 | **Modelo pendiente.** Abel tiene USD 5 de crédito prepago en la API de Claude, compartido con el agente de ofertas, y va a revisar el saldo en la consola. Propuesta: una clave aparte para este agente, para ver el gasto por agente, y decidir entre Opus 5.5 y Haiku 5.5 con el set de evaluación. |
+| 2026-12-21 | — | Se agrega el [resumen del proyecto](docs/resumen-del-proyecto.md) para continuar el trabajo en un Proyecto de Claude. |
 
 ### Próximo paso
 
-Abel responde las 3 preguntas abiertas de la [Fase 3](docs/03-diseno-del-agente.md) (modelo, disparo externo y post de prueba) y la aprueba.
+Abel revisa el saldo de su crédito de la API de Claude y decide el modelo. Con eso se aprueba la [Fase 3](docs/03-diseno-del-agente.md) y se arranca la Fase 4 (plan de tareas por hitos).
+
+### Cómo retomar en otro chat
+
+Si el contexto de un chat se agota, o para seguir desde un Proyecto de Claude, empezá por el [resumen del proyecto](docs/resumen-del-proyecto.md), o pegá este mensaje:
+
+> Estoy construyendo un agente con Spec Driven Development. Toda la spec y las decisiones están en https://github.com/abellatuf/Agente-Publicaciones-LinkedIn. Leé el README (índice y bitácora), `docs/resumen-del-proyecto.md` y los archivos de `docs/`, y seguí desde el **Próximo paso** de la bitácora. Trabajamos fase por fase, en español, y no se avanza sin mi aprobación.
