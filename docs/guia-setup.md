@@ -64,6 +64,21 @@ Se pueden hacer ahora o cuando arranque el H1.
    - Permisos: **Contents → Read-only** (Metadata queda en solo lectura sola). Nada más.
 2. Creá el Secret **`GH_REPOS_TOKEN`**.
 
+## Parte 3 · Ideas y prueba de voz (H1)
+
+### 7. Cargar ideas
+
+1. En la base **Ideas**, creá una fila por tema, con su **Tipo** y su **Prioridad** (Alta, Media o Baja).
+2. Abrí la fila como página y escribí adentro 4 o 5 puntos sueltos: qué hacés, un ejemplo concreto, qué no te funcionó y tu opinión en una frase. Sin nombrar al cliente ni dar detalles que lo identifiquen.
+3. Una idea sin puntos se saltea: con el título solo, el agente tendría que inventar.
+
+### 8. Prueba de voz
+
+1. Cargá al menos 2 ideas con puntos. El tercer tema sale de la bitácora del agente de ofertas.
+2. En GitHub: **Actions → Prueba de voz → Run workflow**.
+3. En la base **Posts** aparecen las páginas `VOZ-1`, `VOZ-2` y `VOZ-3`, cada una con el mismo tema en dos versiones. Puntuá cada opción (tal cual / cambios menores / no) **antes** de abrir el desplegable que dice qué modelo la escribió.
+4. Pasale los puntajes al asistente.
+
 ## Resumen
 
 | Nombre | Tipo | Hito |

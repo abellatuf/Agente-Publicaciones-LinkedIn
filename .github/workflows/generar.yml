@@ -1,0 +1,35 @@
+name: Generar borrador
+
+# T1.7 · Corre a mano hasta que Abel apruebe la prueba de voz (T1.8).
+# Después se activa el horario, lunes 8:00 AR:
+#   schedule:
+#     - cron: "0 11 * * 1"
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: generar
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/generar.ts
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_POSTS_DS: ${{ vars.NOTION_POSTS_DS }}
+          NOTION_IDEAS_DS: ${{ vars.NOTION_IDEAS_DS }}
+          NOTION_USUARIO_ID: ${{ vars.NOTION_USUARIO_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_REPOS_TOKEN: ${{ secrets.GH_REPOS_TOKEN }}

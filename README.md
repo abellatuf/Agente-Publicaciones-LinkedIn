@@ -6,7 +6,7 @@ Este repositorio documenta el diseño y la construcción del agente con **Spec D
 
 ## Qué hace (definición vigente desde el 2026-12-21)
 
-1. **Elige el tema** de la semana, por prioridad de fuentes: repos y agentes → charlas y grupo de SDD → opiniones de producto e IA → trabajo actual anonimizado (último recurso). No repite temas publicados y rota el tipo de post.
+1. **Elige el tema** de la semana, empezando por las **ideas que Abel prioriza en Notion** (Alta → Media → Baja). Si no hay ideas pendientes, usa los repos y agentes. No repite temas publicados y rota el tipo de post.
 2. **Redacta** el post en español con la voz de Abel ([guía de voz](docs/guia-de-voz.md)) y una versión en inglés aparte.
 3. **Verifica** antes de entregar. Por código: límite de caracteres, ningún dato de contacto y ningún número que no esté en las fuentes. Por el modelo: cada afirmación contra su fuente y las reglas de confidencialidad. Lo inferido se marca con ⚠️.
 4. **Entrega** el borrador como una página en la base **Posts** de Notion, con las fuentes, las advertencias, el visual sugerido y 2 temas alternativos, y menciona a Abel para que le llegue la notificación.
@@ -24,7 +24,7 @@ Corre los lunes en GitHub Actions. Modelo: Claude Haiku 5.5, con la capa gratuit
 | 2 | [Visión y requisitos](docs/02-vision-y-requisitos.md) (historias, criterios de aceptación, reglas de contenido, RNF, métricas) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
 | 3 | [Diseño del agente](docs/03-diseno-del-agente.md) (arquitectura con Notion, modelo, seguridad, evals, trazabilidad) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
 | 4 | [Plan de tareas por hitos](docs/04-plan-de-tareas.md) (walking skeleton primero, 5 hitos, trazabilidad a HU y RNF) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
-| 5 | Implementación y validación | 🚧 En curso (H0 ✅ cerrado; sigue el H1) |
+| 5 | Implementación y validación | 🚧 En curso (H0 ✅ · H1 en prueba de voz) |
 
 ## Premisas fijas
 
@@ -74,10 +74,13 @@ Corre los lunes en GitHub Actions. Modelo: Claude Haiku 5.5, con la capa gratuit
 | 2026-12-21 | 2–4 | **Abel aprueba el cambio de alcance** y la replanificación en 5 hitos. Arranca la Fase 5 por el H0 nuevo (cimientos y Notion). |
 | 2026-12-21 | 5 | **H0 en curso.** Estructura igual a la del agente de ofertas (Node 24 sin build, Vitest, CI), cliente de Notion sin dependencias con la versión `2025-09-03` de la API (la misma que usa AgenteKPIs; la `2026-12-01` lee solo el título de cada fila si no se piden las propiedades), workflows manuales **Crear bases de Notion** y **Probar Notion**, y [guía de setup](docs/guia-setup.md) que se hace entera desde el navegador. Las bases se identifican por su fuente de datos: Variables `NOTION_POSTS_DS` e `NOTION_IDEAS_DS`. Según la documentación, una mención en una página creada por API notifica por defecto; se confirma con la prueba. |
 | 2026-12-22 | 5 | **H0 cerrado.** Abel completó la guía de setup; **Crear bases de Notion** y **Probar Notion** terminaron en verde, y **la mención de la integración le llegó como notificación en Notion** (al mail no llegó nada). Se confirma el riesgo 1 de la Fase 3: alcanza con la mención, y el email de respaldo se descarta, así que no hacen falta credenciales de Gmail. Abel confirma que `ANTHROPIC_API_KEY` y `GH_REPOS_TOKEN` ya están cargados para el H1. |
+| 2026-12-22 | 2–4 | **Las ideas de Abel van primero** (decisión de Abel): quiere elegir y priorizar los temas, y que el primer post no salga de la bitácora de un repo. La base Ideas suma la columna **Prioridad** (Alta / Media / Baja): cada lunes el agente toma la idea pendiente de mayor prioridad (si empatan, la más vieja), la marca como Usada y la relaciona con su post. Sin ideas pendientes, usa los repos. Una idea sin puntos en la página se saltea y se avisa, porque con el título solo el agente tendría que inventar. La lectura de Ideas pasa del H3 al H1. |
+| 2026-12-22 | 5 | **Abel aprueba arrancar el H1** con esos cambios. |
+| 2026-12-22 | 5 | **H1 construido, falta la prueba de voz.** Idea prioritaria (o bitácora del agente de ofertas) → redacción con Haiku 5.5 → verificación de largo y contacto → página en Notion. La guarda que impide tocar el texto de Abel está en el cliente de Notion, así ningún camino la esquiva. El log de Actions no muestra temas ni textos. Los emails y teléfonos se borran de las fuentes antes de llegar al modelo. La **prueba de voz es a ciegas**: Abel puntúa sin saber qué modelo escribió cada versión. El horario de los lunes se activa cuando la prueba pase. |
 
 ### Próximo paso
 
-Con el OK de Abel, arranca el **H1** del [plan](docs/04-plan-de-tareas.md) (walking skeleton: un post de punta a punta). Cierra con el primer post publicado por Abel desde un borrador del agente.
+Abel sigue la Parte 3 de la [guía de setup](docs/guia-setup.md): carga ideas con puntos y prioridad, corre **Prueba de voz** y puntúa los borradores. Si al menos 2 de los 3 de Haiku pasan, se activa el horario y sale el primer borrador real, que cierra el **H1** cuando Abel lo publica.
 
 ### Cómo retomar en otro chat
 

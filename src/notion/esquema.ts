@@ -26,6 +26,7 @@ export const P = {
 export const I = {
   idea: "Idea",
   tipo: "Tipo",
+  prioridad: "Prioridad",
   creada: "Creada",
   estado: "Estado",
   post: "Post",
@@ -42,6 +43,9 @@ export type Verificacion = (typeof VERIFICACIONES)[number];
 
 export const TIPOS_IDEA = ["Charla", "Grupo de SDD", "Opinión", "Trabajo actual"] as const;
 export const ESTADOS_IDEA = ["Pendiente", "Usada"] as const;
+/** De mayor a menor. */
+export const PRIORIDADES = ["Alta", "Media", "Baja"] as const;
+export type Prioridad = (typeof PRIORIDADES)[number];
 
 /** Propiedades que completa el agente. Las demás son de Abel y el agente nunca las escribe. */
 export const PROPIEDADES_DEL_AGENTE: readonly string[] = [
@@ -55,6 +59,9 @@ export const PROPIEDADES_DEL_AGENTE: readonly string[] = [
   P.verificacion,
   P.generado,
 ];
+
+/** Lo único que el agente escribe en la base Ideas. */
+export const PROPIEDADES_DEL_AGENTE_EN_IDEAS: readonly string[] = [I.estado, I.post];
 
 type Color = "default" | "gray" | "brown" | "orange" | "yellow" | "green" | "blue" | "purple" | "pink" | "red";
 const opciones = (pares: [string, Color][]) => ({ select: { options: pares.map(([name, color]) => ({ name, color })) } });
@@ -83,6 +90,7 @@ export function propiedadesIdeas(postsDataSourceId: string) {
   return {
     [I.idea]: { title: {} },
     [I.tipo]: opciones([["Charla", "blue"], ["Grupo de SDD", "purple"], ["Opinión", "pink"], ["Trabajo actual", "gray"]]),
+    [I.prioridad]: opciones([["Alta", "red"], ["Media", "yellow"], ["Baja", "gray"]]),
     [I.creada]: { created_time: {} },
     [I.estado]: opciones([["Pendiente", "yellow"], ["Usada", "green"]]),
     [I.post]: { relation: { data_source_id: postsDataSourceId, type: "single_property", single_property: {} } },

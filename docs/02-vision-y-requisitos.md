@@ -40,10 +40,12 @@ _Estado: ✅ Aprobada (2026-12-21) · ✅ Cambio de alcance aprobado el 2026-12-
 - CA1: Abel suma una idea como fila en la base **Ideas** de Notion, o editando `config/ideas.md` en el repo.
 - CA2: Cada idea queda con fecha, tipo (charla, grupo de SDD, opinión, trabajo actual) y estado (pendiente / usada).
 - CA3: Una idea sin tipo se toma como "opinión".
+- CA4: Cada idea tiene una **prioridad** (Alta, Media o Baja). Las que no tienen prioridad van al final. _(Decisión de Abel, 2026-12-22.)_
+- CA5: El contenido de la idea son los puntos que Abel escribe dentro de su página. Una idea sin puntos se saltea y el borrador lo avisa: con el título solo, el agente tendría que inventar.
 
 ### HU-04 · Elección del tema semanal
 **Como** Abel, **quiero** que el agente elija un buen tema cada semana, **para** no tener que pensarlo yo.
-- CA1: Prioridad de fuentes: (1) repos y agentes, (2) charlas y grupo de SDD, (3) opiniones de producto e IA, (4) trabajo actual anonimizado. La 4 solo se usa si no queda nada en las otras.
+- CA1: Primero, la idea pendiente de mayor prioridad en la base Ideas (si empatan, la más vieja). Si no hay ideas pendientes, los repos y agentes. _(Decisión de Abel, 2026-12-22; antes, los repos iban primero.)_
 - CA2: No repite un tema ya publicado ni el mismo tipo de post (hito, muestra de proyecto, explicativo, opinión) dos semanas seguidas.
 - CA3: La página del borrador dice por qué eligió el tema y propone **2 temas alternativos** como referencia. Las alternativas no usadas siguen disponibles para las semanas siguientes.
 
@@ -134,12 +136,14 @@ Si Abel quiere publicar la versión en inglés, la copia de la misma página.
 
 ### Prioridad de fuentes
 
+_Desde el 2026-12-22 manda la **Prioridad** que Abel carga en la base Ideas, sea cual sea el tipo de idea (filas 1 a 3). Los repos son la alternativa cuando no hay ideas pendientes._
+
 | # | Fuente | Ejemplos |
 |---|---|---|
-| 1 | Repos y agentes | AgenteKPIs, User-Persona, Story-Map, Búsqueda de Ofertas: hitos, decisiones, evaluaciones y aprendizajes de sus bitácoras |
-| 2 | Charlas y grupo de SDD | "Product Mindset", Product Kata, la app del grupo semanal |
-| 3 | Opiniones de producto e IA | Problema antes que solución, outcomes, IA con humano en el circuito, lecturas (Cagan, Perri) |
-| 4 | Trabajo actual anonimizado | Último recurso. Solo lo que el perfil permite contar |
+| 4 | Repos y agentes | AgenteKPIs, User-Persona, Story-Map, Búsqueda de Ofertas: hitos, decisiones, evaluaciones y aprendizajes de sus bitácoras |
+| 1 | Charlas y grupo de SDD | "Product Mindset", Product Kata, la app del grupo semanal |
+| 2 | Opiniones de producto e IA | Problema antes que solución, outcomes, IA con humano en el circuito, lecturas (Cagan, Perri) |
+| 3 | Trabajo actual anonimizado | Solo si Abel lo carga como idea, y solo lo que el perfil permite contar |
 
 ### Tipos de post (rotan)
 
