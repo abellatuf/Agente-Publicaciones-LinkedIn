@@ -46,13 +46,13 @@ _✅ Cerrado el 2026-12-22: la mención notifica en Notion, así que el email de
 
 | ID | Tarea | Traza | Tam. | Hecho cuando |
 |---|---|---|---|---|
-| T1.1 | Fuente única: leer la bitácora de **un** repo de agentes con `GH_REPOS_TOKEN`. El tema es el último hito de esa bitácora (sin reglas ni alternativas todavía) | HU-02 CA1 (mín.), HU-04 (mín.) | S | Test con una bitácora de ejemplo |
+| T1.1 | Fuentes: la base **Ideas** por prioridad, con los puntos de cada página, y marcar como Usada la que se usa. Si no hay ideas pendientes, el último hito de la bitácora de **un** repo de agentes (con `GH_REPOS_TOKEN`) | HU-03 CA1–CA5, HU-04 CA1, HU-02 CA1 (mín.) | M | Tests del orden, de una idea sin puntos y de una bitácora de ejemplo |
 | T1.2 | Cliente del modelo: Haiku 5.5, effort `high`, salida JSON con esquema validado y un reintento si el JSON es inválido (sin Gemini todavía) | Fase 3 · Modelo, manejo de errores | M | Tests con respuestas simuladas, incluida una inválida |
 | T1.3 | `src/redaccion.ts` mínimo: post en español con la guía de voz, los posts de referencia, el perfil **sin datos de contacto** y la fuente del tema | HU-05 CA1, CA2, RNF-03 | M | Test que comprueba que el prompt no lleva datos de contacto |
 | T1.4 | `src/verificacion.ts`, solo la parte de código: ≤ 3.000 caracteres y ningún email ni teléfono (por patrón). Si falla, regenera una vez; si persiste, la página se crea con ⛔ | HU-08 CA4, HU-05 CA2 | M | Tests con un texto de 3.001 caracteres y con emails y teléfonos en varios formatos |
 | T1.5 | Página del borrador mínima: código `Pnn`, post en español, resultado de la verificación, borrador original plegado y mención a Abel | HU-09 CA1 (mín.), CA2, CA3, RNF-05 | M | Test de la página armada con un borrador de ejemplo |
 | T1.6 | Guarda: el agente nunca modifica el texto de una página existente, solo sus propiedades. **Test que intenta modificar el cuerpo** | HU-09 CA5, RNF-02 | S | El test falla si algún camino toca el cuerpo |
-| T1.7 | Workflow `generar` (lunes 8:00 AR) con `concurrency` y corrida manual | HU-15 CA1, CA3 | S | Corrida manual en verde |
+| T1.7 | Workflow `generar` con `concurrency` y corrida manual. El horario (lunes 8:00 AR) se activa cuando pasa la prueba de voz (T1.8) | HU-15 CA1, CA3 | S | Corrida manual en verde |
 | T1.8 | **Compuerta antes del primer post:** prueba de voz mínima. 3 temas reales, borradores con Haiku 5.5 y con Opus 5.5; Abel los puntúa ("tal cual" / "cambios menores" / "no") | HU-16 CA3, Fase 3 · Modelo | S | Al menos 2 de 3 de Haiku salen "tal cual" o "cambios menores". Si no, se vuelve a decidir el modelo con Abel |
 
 **Cierra el H1:** un lunes llega el primer borrador real a Notion; Abel lo edita, lo publica o lo programa en LinkedIn y pega el link. Ese post valida también el riesgo 2 de la Fase 3 (copiar sin perder el formato).
@@ -80,8 +80,8 @@ _✅ Cerrado el 2026-12-22: la mención notifica en Notion, así que el email de
 | ID | Tarea | Traza | Tam. | Hecho cuando |
 |---|---|---|---|---|
 | T3.1 | `src/fuentes/repos.ts` completo: README, bitácora y `docs/` de los 4 repos, `rutina-app` excluido, y detección de hitos nuevos desde la última corrida | HU-02 CA1, CA2 | M | Tests con repos de ejemplo; `rutina-app` nunca aparece |
-| T3.2 | `src/fuentes/ideas.ts`: base Ideas y `config/ideas.md`; la idea usada pasa a "usada" y queda relacionada con su post | HU-03 CA1–CA3, HU-02 CA3 | M | Tests con filas de ejemplo |
-| T3.3 | `src/tema.ts`: prioridad de fuentes (el trabajo actual solo si no queda otra), no repetir un tema publicado ni el tipo dos semanas seguidas (lee Posts), y 3 candidatos para el modelo | HU-04 CA1, CA2 | M | Tests de cada regla, sin modelo |
+| T3.2 | `config/ideas.md` como segunda entrada de ideas (la base Ideas pasó al H1) | HU-03 CA1, HU-02 CA3 | S | Test con un archivo de ejemplo |
+| T3.3 | `src/tema.ts`: ideas por prioridad y después los 4 repos, no repetir un tema publicado ni el tipo dos semanas seguidas (lee Posts), y 3 candidatos para el modelo | HU-04 CA1, CA2 | M | Tests de cada regla, sin modelo |
 | T3.4 | Porqué del tema y 2 alternativas en la página; las alternativas no usadas siguen disponibles | HU-04 CA3 | S | Test de la sección |
 | T3.5 | Versión en inglés en el mismo pedido: post aparte, adaptación con las mismas afirmaciones, en la misma página | HU-06 CA1–CA4 | S | Test de que las afirmaciones coinciden en los dos idiomas |
 | T3.6 | Visual sugerido ("GIF del agente corriendo", "captura…" o "sin visual") | HU-07 CA1 | S | Aparece en la página |
@@ -109,7 +109,7 @@ _✅ Cerrado el 2026-12-22: la mención notifica en Notion, así que el email de
 |---|---|---|---|---|---|
 | HU-01 Setup | ● | | | | |
 | HU-02 Fuentes | | ○ | | ● | |
-| HU-03 Banco de ideas | ○ | | | ● | |
+| HU-03 Banco de ideas | ○ | ● | | ○ | |
 | HU-04 Tema | | ○ | | ● | |
 | HU-05 Post en español | | ● | ● | | |
 | HU-06 Inglés | | | | ● | |

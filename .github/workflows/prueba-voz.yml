@@ -1,0 +1,33 @@
+name: Prueba de voz
+
+# T1.8 · A mano: Actions → "Prueba de voz" → Run workflow.
+# Escribe hasta 3 temas de la base Ideas con Haiku y con Opus, a ciegas, para que Abel los puntúe.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: generar
+  cancel-in-progress: false
+
+jobs:
+  prueba-voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/prueba-voz.ts
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_POSTS_DS: ${{ vars.NOTION_POSTS_DS }}
+          NOTION_IDEAS_DS: ${{ vars.NOTION_IDEAS_DS }}
+          NOTION_USUARIO_ID: ${{ vars.NOTION_USUARIO_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_REPOS_TOKEN: ${{ secrets.GH_REPOS_TOKEN }}

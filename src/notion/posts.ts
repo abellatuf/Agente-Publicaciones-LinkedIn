@@ -16,6 +16,8 @@ export interface BorradorNotion {
   postEs: string;
   verificacion: Verificacion;
   motivosVerificacion?: string[];
+  /** Notas para Abel, aparte del resultado de la verificación. */
+  avisos?: string[];
   visualSugerido?: string;
   generado: Date;
 }
@@ -45,6 +47,7 @@ export function cuerpoBorrador(b: BorradorNotion, usuarioId: string): Bloque[] {
     ...postEnParrafos(b.postEs),
     titulo2("Verificación"),
     parrafo(`${b.verificacion}${motivos}`),
+    ...(b.avisos ?? []).map((a) => parrafo(`ℹ️ ${a}`)),
     desplegable("Borrador original (no editar: queda para la trazabilidad)", postEnParrafos(b.postEs)),
   ];
   if (bloques.length > MAX_BLOQUES) {

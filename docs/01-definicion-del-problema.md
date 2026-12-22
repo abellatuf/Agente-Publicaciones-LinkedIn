@@ -37,7 +37,7 @@ Solución candidata: un agente que arma publicaciones de LinkedIn a partir de su
 
 Un agente que, **una vez por semana**:
 
-1. Elige un tema de las fuentes, en este orden de prioridad:
+1. Elige un tema de las fuentes, en este orden de prioridad (_desde el 2026-12-22, las ideas que Abel prioriza en Notion van antes que esta lista_):
    1. Repos y agentes (README, bitácoras, decisiones).
    2. Charlas y grupo de SDD.
    3. Opiniones sobre producto e IA.

@@ -71,7 +71,7 @@ Abel crea una página **"Agente de Publicaciones"** y la comparte con la integra
 
 ### Base Ideas
 
-Idea (título), Tipo (charla / grupo de SDD / opinión / trabajo actual), Fecha, Estado (pendiente / usada) y Post (relación con la base Posts).
+Idea (título), Tipo (charla / grupo de SDD / opinión / trabajo actual), **Prioridad** (Alta / Media / Baja), Fecha, Estado (pendiente / usada) y Post (relación con la base Posts). El contenido son los puntos que Abel escribe dentro de la página de la idea.
 
 ### Aviso a Abel
 
@@ -83,7 +83,7 @@ La página **menciona a Abel** (`NOTION_USUARIO_ID`) para que le llegue la notif
 |---|---|
 | `src/fuentes/repos.ts` | Lee README, bitácora y `docs/` de los repos de Abel (excluye `rutina-app`) y detecta hitos nuevos desde la última corrida. |
 | `src/fuentes/ideas.ts` | Lee la base Ideas (y `config/ideas.md`) y marca como usada la idea que se usa. |
-| `src/tema.ts` | Elige el tema con reglas: prioridad de fuentes, no repetir un tema publicado (lee Posts), rotar el tipo de post. Al modelo le pasa los 3 candidatos. |
+| `src/tema.ts` | Elige el tema con reglas: ideas pendientes por prioridad y después repos, no repetir un tema publicado (lee Posts), rotar el tipo de post. Al modelo le pasa los 3 candidatos. |
 | `src/redaccion.ts` | Llama al modelo con el perfil (sin contacto), la guía de voz, los posts de referencia y las fuentes del tema. Devuelve JSON validado: post en español, post en inglés, visual sugerido, afirmaciones con su fuente, tipo y largo. |
 | `src/verificacion.ts` | (1) **Código:** ≤ 3.000 caracteres, ningún email ni teléfono (por patrón), gancho en las 2 primeras líneas, 5–7 hashtags, sin frases de relleno, números que no están en las fuentes. (2) **Modelo:** revisa cada afirmación contra su fuente y las reglas de confidencialidad del perfil, y marca lo inferido. |
 | `src/notion/` | Crea la página del borrador, lee Posts e Ideas y actualiza solo las propiedades que completa el agente. Reutiliza la integración con Notion de AgenteKPIs. |

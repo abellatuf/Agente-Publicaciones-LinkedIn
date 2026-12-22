@@ -26,9 +26,9 @@ Un agente que, una vez por semana, arma un **borrador de post de LinkedIn** a pa
 | 2 | [Visión y requisitos](02-vision-y-requisitos.md) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
 | 3 | [Diseño del agente](03-diseno-del-agente.md) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
 | 4 | [Plan de tareas por hitos](04-plan-de-tareas.md) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
-| 5 | Implementación y validación | 🚧 En curso (H0 ✅ cerrado; sigue el H1) |
+| 5 | Implementación y validación | 🚧 En curso (H0 ✅ · H1 en prueba de voz) |
 
-**Próximo paso:** Fase 5, **H1** del [plan](04-plan-de-tareas.md) (walking skeleton: un post de punta a punta). Arranca con el OK de Abel.
+**Próximo paso:** Fase 5, **H1** del [plan](04-plan-de-tareas.md) (walking skeleton: un post de punta a punta). Construido; falta la prueba de voz y el primer post real.
 
 ## Decisiones clave
 
@@ -36,10 +36,8 @@ Un agente que, una vez por semana, arma un **borrador de post de LinkedIn** a pa
 - **1 post por semana.** El borrador llega el **lunes** a Notion. Abel lo edita y lo publica él mismo; sugerencia: **martes o miércoles a las 9:00 AR**, con la programación nativa de LinkedIn.
 - Cada post se genera **en español y en inglés por separado**, nunca mezclados, en la misma página de Notion. Si Abel quiere publicar el inglés, lo copia de ahí.
 - **Fuentes, por prioridad:**
-  1. repos y agentes;
-  2. charlas y grupo de SDD;
-  3. opiniones de producto e IA;
-  4. trabajo actual anonimizado, como **último recurso**.
+  1. las ideas que Abel carga y prioriza en la base Ideas (Alta / Media / Baja): charlas, grupo de SDD, opiniones o trabajo actual anonimizado;
+  2. repos y agentes, si no hay ideas pendientes.
 - **Voz:** la [guía de voz](guia-de-voz.md), extraída de 5 posts de Abel. Usa voseo y primera persona, y estos recursos:
   - gancho con pregunta, anécdota o analogía;
   - listas con → o un emoji por ítem;

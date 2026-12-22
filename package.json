@@ -10,6 +10,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "generar": "node --env-file-if-exists=.env scripts/generar.ts",
+    "prueba-voz": "node --env-file-if-exists=.env scripts/prueba-voz.ts",
     "notion:crear-bases": "node --env-file-if-exists=.env scripts/crear-bases-notion.ts",
     "notion:probar": "node --env-file-if-exists=.env scripts/probar-notion.ts"
   },
@@ -21,5 +23,8 @@
     "@types/node": "^24.19.5",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0"
   }
 }
