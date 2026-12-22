@@ -24,7 +24,7 @@ Corre los lunes en GitHub Actions. Modelo: Claude Haiku 5.5, con la capa gratuit
 | 2 | [Visión y requisitos](docs/02-vision-y-requisitos.md) (historias, criterios de aceptación, reglas de contenido, RNF, métricas) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
 | 3 | [Diseño del agente](docs/03-diseno-del-agente.md) (arquitectura con Notion, modelo, seguridad, evals, trazabilidad) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
 | 4 | [Plan de tareas por hitos](docs/04-plan-de-tareas.md) (walking skeleton primero, 5 hitos, trazabilidad a HU y RNF) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
-| 5 | Implementación y validación | 🚧 En curso (H0) |
+| 5 | Implementación y validación | 🚧 En curso (H0 ✅ cerrado; sigue el H1) |
 
 ## Premisas fijas
 
@@ -73,10 +73,11 @@ Corre los lunes en GitHub Actions. Modelo: Claude Haiku 5.5, con la capa gratuit
 | 2026-12-21 | 4 | Plan replanificado en **5 hitos**: H0 cimientos y Notion; H1 walking skeleton (cierra con el primer post publicado por Abel desde un borrador del agente); H2 verificación y evaluación; H3 fuentes, tema, ideas, inglés y visual; H4 robustez y métricas. |
 | 2026-12-21 | 2–4 | **Abel aprueba el cambio de alcance** y la replanificación en 5 hitos. Arranca la Fase 5 por el H0 nuevo (cimientos y Notion). |
 | 2026-12-21 | 5 | **H0 en curso.** Estructura igual a la del agente de ofertas (Node 24 sin build, Vitest, CI), cliente de Notion sin dependencias con la versión `2025-09-03` de la API (la misma que usa AgenteKPIs; la `2026-12-01` lee solo el título de cada fila si no se piden las propiedades), workflows manuales **Crear bases de Notion** y **Probar Notion**, y [guía de setup](docs/guia-setup.md) que se hace entera desde el navegador. Las bases se identifican por su fuente de datos: Variables `NOTION_POSTS_DS` e `NOTION_IDEAS_DS`. Según la documentación, una mención en una página creada por API notifica por defecto; se confirma con la prueba. |
+| 2026-12-22 | 5 | **H0 cerrado.** Abel completó la guía de setup; **Crear bases de Notion** y **Probar Notion** terminaron en verde, y **la mención de la integración le llegó como notificación en Notion** (al mail no llegó nada). Se confirma el riesgo 1 de la Fase 3: alcanza con la mención, y el email de respaldo se descarta, así que no hacen falta credenciales de Gmail. Abel confirma que `ANTHROPIC_API_KEY` y `GH_REPOS_TOKEN` ya están cargados para el H1. |
 
 ### Próximo paso
 
-Abel sigue la Parte 1 de la [guía de setup](docs/guia-setup.md) (integración y página de Notion, bases y prueba de la mención) y cuenta si le llegó la notificación. Con eso cierra el H0.
+Con el OK de Abel, arranca el **H1** del [plan](docs/04-plan-de-tareas.md) (walking skeleton: un post de punta a punta). Cierra con el primer post publicado por Abel desde un borrador del agente.
 
 ### Cómo retomar en otro chat
 

@@ -26,9 +26,9 @@ Un agente que, una vez por semana, arma un **borrador de post de LinkedIn** a pa
 | 2 | [Visión y requisitos](02-vision-y-requisitos.md) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
 | 3 | [Diseño del agente](03-diseno-del-agente.md) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
 | 4 | [Plan de tareas por hitos](04-plan-de-tareas.md) | ✅ Aprobada (con el cambio de alcance del 2026-12-21) |
-| 5 | Implementación y validación | 🚧 En curso (H0) |
+| 5 | Implementación y validación | 🚧 En curso (H0 ✅ cerrado; sigue el H1) |
 
-**Próximo paso:** Fase 5, **H0** del [plan](04-plan-de-tareas.md) (cimientos y Notion). El asistente presenta la propuesta del H0 y Abel la aprueba antes de escribir código.
+**Próximo paso:** Fase 5, **H1** del [plan](04-plan-de-tareas.md) (walking skeleton: un post de punta a punta). Arranca con el OK de Abel.
 
 ## Decisiones clave
 
@@ -61,7 +61,7 @@ Un agente que, una vez por semana, arma un **borrador de post de LinkedIn** a pa
 
 **Entrega y publicación (cambio de alcance del 2026-12-21)**
 - El borrador es una página en la base **Posts** de Notion: post en español, versión en inglés, visual sugerido, fuentes, advertencias, porqué del tema y 2 alternativas, y el borrador original plegado.
-- La página **menciona a Abel** para que le llegue la notificación. Si una integración no puede notificar así (se valida en el H0), llega un email de una línea con el link.
+- La página **menciona a Abel** para que le llegue la notificación. Validado en el H0: la notificación llega en Notion, sin email.
 - Abel edita, publica o programa en LinkedIn, pega el link y pasa el estado a **Publicado**. El agente no toca el texto después de crearlo.
 - Sin ciclo de cambios: Abel edita directo. Un borrador no publicado pasa a **Sin publicar** cuando llega el siguiente.
 - **Ideas:** base Ideas de Notion. **Métricas:** propiedades de la fila del post; a los 7 días, si faltan, el agente se lo recuerda con una mención.
@@ -77,7 +77,7 @@ Un agente que, una vez por semana, arma un **borrador de post de LinkedIn** a pa
 - Una sola corrida en **GitHub Actions**: `generar`, los lunes. Si falla, avisa la notificación de GitHub.
 - **Modelo:** Haiku 5.5 como principal (~USD 0,04 por mes) y la capa gratuita de Gemini como respaldo, con la cadena del agente de ofertas. Antes del uso real, el set de evaluación compara Haiku con Opus 5.5 (~USD 1,6 por mes); si Haiku no da la voz, se vuelve a decidir.
 - Stack: TypeScript con Node 24 (sin build), `@anthropic-ai/sdk`, Vitest, CI en cada push. El estado vive en Notion (sin rama `estado`). Reutiliza la integración con Notion de AgenteKPIs.
-- **Secrets:** `NOTION_TOKEN`, `GH_REPOS_TOKEN` (solo lectura de los repos de agentes), `ANTHROPIC_API_KEY` (clave aparte, "Agente LinkedIn") y `GEMINI_API_KEY` (respaldo). **Variables:** `NOTION_PAGINA`, `NOTION_POSTS_DS`, `NOTION_IDEAS_DS` y `NOTION_USUARIO_ID`. Gmail solo si la mención no notifica.
+- **Secrets:** `NOTION_TOKEN`, `GH_REPOS_TOKEN` (solo lectura de los repos de agentes), `ANTHROPIC_API_KEY` (clave aparte, "Agente LinkedIn") y `GEMINI_API_KEY` (respaldo). **Variables:** `NOTION_PAGINA`, `NOTION_POSTS_DS`, `NOTION_IDEAS_DS` y `NOTION_USUARIO_ID`.
 - **Plan:** 5 hitos. H0 cimientos y Notion; H1 walking skeleton (cierra con el primer post publicado por Abel); H2 verificación y evaluación; H3 fuentes, tema, ideas, inglés y visual; H4 robustez y métricas.
 
 ## Decidido el 2026-12-21

@@ -75,7 +75,7 @@ Idea (título), Tipo (charla / grupo de SDD / opinión / trabajo actual), Fecha,
 
 ### Aviso a Abel
 
-La página **menciona a Abel** (`NOTION_USUARIO_ID`) para que le llegue la notificación de Notion. Que la mención de una integración notifique se valida en el H0. Si no notifica, el agente manda un email de una línea con el link (SMTP, solo hacia Abel).
+La página **menciona a Abel** (`NOTION_USUARIO_ID`) para que le llegue la notificación de Notion. Validado en el H0 (2026-12-22): la notificación llega en Notion, así que el agente no manda emails.
 
 ## Módulos
 
@@ -120,7 +120,6 @@ El perfil se envía **sin datos de contacto**, como en el agente de ofertas. Rig
 | Repos de Abel | Token *fine-grained* de solo lectura (`contents: read`) sobre los 4 repos de agentes. | `GH_REPOS_TOKEN` |
 | Claude | Clave de API **aparte** ("Agente LinkedIn"), para ver el gasto de este agente en Usage. | `ANTHROPIC_API_KEY` |
 | Gemini (respaldo) | Clave de la capa gratuita, en un proyecto de Google Cloud propio. | `GEMINI_API_KEY` |
-| Gmail _(solo si la mención no notifica)_ | Contraseña de aplicación **nueva**, solo SMTP y solo hacia Abel. | `GMAIL_USER`, `GMAIL_APP_PASSWORD` |
 
 - **El agente no tiene credenciales de LinkedIn.** Publicar es siempre una acción de Abel.
 - Al modelo no se le envían datos de contacto, y la verificación por código frena cualquier email o teléfono en el borrador.
@@ -168,13 +167,13 @@ TypeScript ejecutado directo por Node 24 (sin build), SDK oficial de Anthropic (
 
 ## Riesgos que se validan primero
 
-1. **Que la mención de una integración le llegue a Abel como notificación** (H0). Respaldo: email de una línea.
+1. ✅ **Que la mención de una integración le llegue a Abel como notificación.** Validado en el H0 (2026-12-22); el email de respaldo se descarta.
 2. **Que el post se copie de Notion a LinkedIn sin perder el formato** (saltos de línea, listas con →, emojis y hashtags). Se valida con el primer borrador real (H1).
 
 ## Preguntas
 
 - [x] **Modelo** (decisión de Abel, 2026-12-21): **Haiku 5.5 como principal y Gemini gratis de respaldo**, con una clave de API aparte ("Agente LinkedIn").
 - [x] **Cambio de alcance** (decisión de Abel, 2026-12-21): el agente solo genera el borrador original y lo deja en Notion; Abel lo edita y lo publica. Reemplaza la publicación por API, el disparo con cron escalonados, el post de prueba y el protocolo de email.
-- [x] **Aviso del borrador** (decisión de Abel, 2026-12-21): mención en Notion; email de una línea si no notifica.
+- [x] **Aviso del borrador** (decisión de Abel, 2026-12-21): mención en Notion. El email de respaldo se descartó al validar la mención en el H0 (2026-12-22).
 - [x] **Términos prohibidos** (decisión de Abel, 2026-12-21): sin lista en un Secret.
 - [x] **Aprobación del rediseño** (Abel, 2026-12-21).

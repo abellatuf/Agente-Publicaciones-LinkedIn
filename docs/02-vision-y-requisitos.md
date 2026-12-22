@@ -87,7 +87,7 @@ _Estado: ✅ Aprobada (2026-12-21) · ✅ Cambio de alcance aprobado el 2026-12-
   - las advertencias de la verificación;
   - el porqué del tema y las 2 alternativas.
 - CA2: Cada borrador tiene un código (por ejemplo, `P07`).
-- CA3: La página menciona a Abel para que le llegue la notificación de Notion. Si una integración no puede notificar así (se valida en el H0), llega un email de una línea con el link.
+- CA3: La página menciona a Abel para que le llegue la notificación de Notion. _Validado en el H0 (2026-12-22): la notificación llega en Notion, así que no hay email._
 - CA4: Se lee, se ajusta y se decide en 10 minutos o menos.
 - CA5: El agente no toca el texto de una página después de crearla: lo que Abel edita es suyo. El borrador original queda guardado en la misma página.
 

@@ -25,6 +25,8 @@ Después del H4 arranca la medición de 8 semanas de la [Fase 2](02-vision-y-req
 
 ## H0 · Cimientos y Notion
 
+_✅ Cerrado el 2026-12-22: la mención notifica en Notion, así que el email de respaldo no hace falta._
+
 **Objetivo:** dejar el repo listo para construir, crear las bases de Notion y validar el aviso por mención (riesgo 1 de la Fase 3) antes de escribir lógica.
 
 | ID | Tarea | Traza | Tam. | Hecho cuando |
@@ -48,7 +50,7 @@ Después del H4 arranca la medición de 8 semanas de la [Fase 2](02-vision-y-req
 | T1.2 | Cliente del modelo: Haiku 5.5, effort `high`, salida JSON con esquema validado y un reintento si el JSON es inválido (sin Gemini todavía) | Fase 3 · Modelo, manejo de errores | M | Tests con respuestas simuladas, incluida una inválida |
 | T1.3 | `src/redaccion.ts` mínimo: post en español con la guía de voz, los posts de referencia, el perfil **sin datos de contacto** y la fuente del tema | HU-05 CA1, CA2, RNF-03 | M | Test que comprueba que el prompt no lleva datos de contacto |
 | T1.4 | `src/verificacion.ts`, solo la parte de código: ≤ 3.000 caracteres y ningún email ni teléfono (por patrón). Si falla, regenera una vez; si persiste, la página se crea con ⛔ | HU-08 CA4, HU-05 CA2 | M | Tests con un texto de 3.001 caracteres y con emails y teléfonos en varios formatos |
-| T1.5 | Página del borrador mínima: código `Pnn`, post en español, resultado de la verificación, borrador original plegado y mención a Abel (o email de una línea, si el spike del H0 falló) | HU-09 CA1 (mín.), CA2, CA3, RNF-05 | M | Test de la página armada con un borrador de ejemplo |
+| T1.5 | Página del borrador mínima: código `Pnn`, post en español, resultado de la verificación, borrador original plegado y mención a Abel | HU-09 CA1 (mín.), CA2, CA3, RNF-05 | M | Test de la página armada con un borrador de ejemplo |
 | T1.6 | Guarda: el agente nunca modifica el texto de una página existente, solo sus propiedades. **Test que intenta modificar el cuerpo** | HU-09 CA5, RNF-02 | S | El test falla si algún camino toca el cuerpo |
 | T1.7 | Workflow `generar` (lunes 8:00 AR) con `concurrency` y corrida manual | HU-15 CA1, CA3 | S | Corrida manual en verde |
 | T1.8 | **Compuerta antes del primer post:** prueba de voz mínima. 3 temas reales, borradores con Haiku 5.5 y con Opus 5.5; Abel los puntúa ("tal cual" / "cambios menores" / "no") | HU-16 CA3, Fase 3 · Modelo | S | Al menos 2 de 3 de Haiku salen "tal cual" o "cambios menores". Si no, se vuelve a decidir el modelo con Abel |
