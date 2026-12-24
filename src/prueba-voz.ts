@@ -50,7 +50,7 @@ export interface DependenciasPrueba {
 export async function pruebaDeVoz(d: DependenciasPrueba): Promise<{ paginas: number; ideasSinPuntos: number }> {
   const { temas, sinPuntos } = await temasDeIdeas(d.notion, d.ideasDs, TEMAS_DE_PRUEBA);
   if (temas.length === 0) {
-    throw new Error("No hay ideas pendientes con puntos en la base Ideas. Cargá al menos una (con 4 o 5 puntos adentro) y volvé a correr la prueba.");
+    throw new Error("No hay ideas pendientes con puntos en la base Ideas. Abrí una idea, escribí 4 o 5 puntos debajo de las propiedades (no en los comentarios, que no se leen) y volvé a correr la prueba.");
   }
   if (temas.length < TEMAS_DE_PRUEBA) temas.push(await d.temaDeRepo());
 

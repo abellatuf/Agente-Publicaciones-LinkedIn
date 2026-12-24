@@ -29,7 +29,7 @@ export function siguienteCodigo(codigos: string[]): string {
 }
 
 export const avisoSinPuntos = (titulo: string) =>
-  `Salteé la idea "${titulo}" porque su página no tiene puntos: sumale 4 o 5 y queda disponible.`;
+  `Salteé la idea "${titulo}" porque su página está vacía. Abrila y escribí 4 o 5 puntos debajo de las propiedades (no en los comentarios, que no se leen).`;
 
 export interface Dependencias {
   notion: ClienteNotion;

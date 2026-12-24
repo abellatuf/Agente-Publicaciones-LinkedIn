@@ -69,8 +69,12 @@ Se pueden hacer ahora o cuando arranque el H1.
 ### 7. Cargar ideas
 
 1. En la base **Ideas**, creá una fila por tema, con su **Tipo** y su **Prioridad** (Alta, Media o Baja).
-2. Abrí la fila como página y escribí adentro 4 o 5 puntos sueltos: qué hacés, un ejemplo concreto, qué no te funcionó y tu opinión en una frase. Sin nombrar al cliente ni dar detalles que lo identifiquen.
-3. Una idea sin puntos se saltea: con el título solo, el agente tendría que inventar.
+2. Pasá el mouse por el título de la idea y tocá **Abrir**.
+3. Bajá hasta el final, **debajo de las propiedades, de los comentarios y de la línea divisoria**. Hacé clic donde dice **"Pulsa «Intro» para continuar con una página vacía"** y escribí ahí.
+   - ⚠️ **No uses "Añadir un comentario…"**: el agente no lee los comentarios.
+   - Dejá vacía la columna **Post**: la completa el agente cuando usa la idea.
+4. Escribí 4 o 5 puntos sueltos con lo tuyo, no solo las preguntas a responder: qué hacés, un ejemplo concreto, qué no te funcionó y tu opinión en una frase. Sin nombrar al cliente ni dar detalles que lo identifiquen.
+5. Una idea sin nada en ese espacio se saltea: con el título solo, el agente tendría que inventar.
 
 ### 8. Prueba de voz
 
